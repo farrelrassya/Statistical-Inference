@@ -1,0 +1,28 @@
+/* Khusus Bab 8. Gaya bersama ada di book.css. */
+.berdampingan{display:grid;gap:12px}
+.view .figure text.m{font-style:italic}
+.tab.rapat th,.tab.rapat td{padding-inline:6px}
+/* Chrome menyisakan ruang kosong di kanan akar. Peramban lain tidak, jadi aturan ini hanya untuk Chrome. */
+@supports (not (-webkit-hyphens:none)) and (not (-moz-appearance:none)){math msqrt{margin-inline-end:-.34em}}
+.lekat{white-space:nowrap}
+/* Rumus yang dipecah menjadi beberapa baris diberi jarak, supaya batas integral tidak menempel ke baris berikutnya. */
+.displayMath>math:not(:only-child){margin-block:.22em}
+.prose .tab th,.prose .tab td{overflow-wrap:normal;word-break:normal;hyphens:manual}
+.namaModel{margin:4px 0 10px;text-align:center}.namaModel small{display:block;color:var(--quiet);font-size:13px}.namaModel b{font-size:22px;color:var(--deep)}
+@media(max-width:340px){.equation .displayMath.displayMath math{font-size:.95em}}
+.prose>p+h3,.prose>ul+h3,.prose>ol+h3,.prose>.tabel+h3{margin-top:30px}
+math msqrt:has(mfrac){margin-inline-end:0}
+/* Semua keterangan sampul ditumpuk di sel yang sama, supaya tombolnya tidak bergeser. */
+.tumpuk{display:grid}.tumpuk>*{grid-area:1/1}.tumpuk>[aria-hidden]{visibility:hidden}
+[data-lab=kiriman] .ket{font-variant-numeric:tabular-nums}
+[data-lab=kiriman] .tally3>*{display:block}
+/* Beri celah antara huruf dan garis rata-rata di atasnya. */
+math .garis{padding-block-end:.11em}
+.undi{font-weight:600}
+[data-lab=kiriman] .tally3 .duaTebak{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duaTebak>div{min-width:0}
+.gambarTetap{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}.gambarTetap>svg{display:block;width:100%;max-width:420px;margin:auto;font-size:13px;fill:var(--ink)}.gambarTetap ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:10px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink)}.gambarTetap li{display:flex;align-items:center;gap:8px;margin:0}.gambarTetap li svg{width:34px;height:10px;flex:none}
+.daftarToko table{font-variant-numeric:tabular-nums}.daftarToko caption{font-size:13px;color:var(--ink);padding:0 0 6px;text-align:center}.view .daftarToko.daftarToko th,.view .daftarToko.daftarToko td{padding:5px 3px;text-align:center}.view .daftarToko th[scope=row]{text-align:left}.daftarToko tr:nth-child(3n+1) th{background:var(--selected)}
+.prose>p+h2,.prose>.tab+h2,.prose>ul+h2{margin-top:34px}
+
+/* Sampul: kedua keputusan diberi bobot yang sama, jadi tidak ada tombol yang dianjurkan. */
+[data-lab=kiriman] .btns{align-items:stretch}.hero .heroDemo[data-lab=kiriman] .btns button{flex:1;min-height:56px}[data-lab=kiriman] .tally3 b{font-size:16px;line-height:1.3}[data-lab=kiriman] .layar svg{display:block;width:100%}[data-lab=kiriman] .tally3 b.sebaris{display:inline;font-size:inherit}
