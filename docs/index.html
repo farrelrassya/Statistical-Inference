@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 01 · Probability Theory · Statistical Inference</title>
+<meta name="description" content="Teori peluang dari awal: himpunan, aksioma, peluang bersyarat, peubah acak, fungsi distribusi, massa dan kepadatan.">
+<link rel="icon" href="icon.svg?v=1" type="image/svg+xml">
+<link rel="stylesheet" href="book.css?v=1">
+<link rel="stylesheet" href="proof.css?v=1">
+<script defer src="learn.js?v=1"></script>
+<script defer src="chapter-01.js?v=1"></script>
+<script defer src="proof.js?v=1"></script>
+</head>
+<body data-book="casella-berger-statistical-inference" data-chapter="1" data-section="">
+<a class="skip" href="#main">Lewati navigasi</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="var(--accent)"/><path d="M7 26C14 26 14 10 18 10S22 26 29 26" stroke="#fff" stroke-width="3" fill="none"/><path d="M18 26V14" stroke="var(--gold)" stroke-width="3"/></svg>Statistical Inference</a>
+<nav aria-label="Navigasi"><a class="outline" href="index.html#daftar">Daftar isi</a></nav>
+</div></header>
+<noscript>Aktifkan JavaScript untuk mencoba contoh dan kuis. Kamu tetap bisa membaca materi dan kedua penjelasan rumus.</noscript>
+<nav class="chapterSwitch wrap volume" aria-label="Pilih bab"><a aria-current="page" href="index.html"><span data-num="1">Chapter 01</span><b>Teori Peluang</b></a></nav>
+<main id="main" class="wrap">
+<section class="hero"><div><p class="eyebrow">Chapter 01 &nbsp; / &nbsp; Teori Peluang</p>
+<h1>Probability Theory</h1><p>Sebuah toples berisi 3 permen jeruk dan 7 permen mint. Ukurannya sama dan isinya sudah diaduk, jadi kita anggap tiap permen sama mungkin terambil. Kamu mengambil satu. Berapa peluang mendapat permen jeruk?</p>
+<div class="actions"><a class="primary" id="resume" href="himpunan.html">Mulai belajar <span>→</span></a><a href="#daftar">Lihat semua topik ↓</a></div></div>
+<div class="heroDemo newDemo" data-lab="toples" role="group" aria-label="Peluang mengambil permen jeruk dari toples"></div></section>
+<section class="arti"><h2>Apa hubungannya dengan statistika?</h2>
+<div><p>Kamu tahu isi toplesnya, jadi peluangnya bisa dihitung. Gambaran tentang isi toples dan cara mengambilnya disebut <strong>model peluang</strong>.</p>
+<p>Sekarang bayangkan toples lain yang isinya belum kamu ketahui. Kamu mengambil segenggam permen, yaitu <strong>sampel</strong>, lalu menaksir isi seluruh toples, yaitu <strong>populasi</strong>. Menarik kesimpulan dari sampel ke populasi disebut <strong>inferensi</strong>. Survei bekerja seperti itu juga: sebagian orang ditanya, lalu hasilnya dipakai untuk menaksir pendapat seluruh penduduk.</p>
+<p>Supaya inferensinya masuk akal, kita perlu tahu dulu sampel seperti apa yang biasa muncul dari sebuah model. Itu pekerjaan teori peluang. Teori ini sendiri disusun di atas teori himpunan, jadi kita mulai dari sana.</p>
+<p>Teori peluang tumbuh dari meja judi. Pada abad ke-17, Chevalier de Méré meminta bantuan Pascal dan Fermat untuk menghitung taruhan dadunya. Taruhan itu kita hitung ulang di <a href="bersyarat.html#de-mere">§1.3</a>.</p></div></section>
+<details class="coverMath"><summary>Kenapa 3 dari 10 berarti 30%?</summary><div class="prose"><div class="equation" id="rumus-peluang-jeruk" tabindex="-1"><h3>Peluang mengambil permen jeruk</h3><p class="jika">Semua permen di toples sama mungkin terambil.</p>
+<div class="displayMath" tabindex="0" role="group" aria-label="Peluang mengambil permen jeruk"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><mi mathvariant="normal">P</mi><mo stretchy="false">(</mo><mi>J</mi><mo stretchy="false">)</mo></mrow></math><wbr><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><mo form="infix">=</mo><mfrac><mtext>jumlah permen jeruk</mtext><mtext>jumlah seluruh permen</mtext></mfrac></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Peluang mengambil permen jeruk"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><mi mathvariant="normal">P</mi><mo stretchy="false">(</mo><mi>J</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>3</mn><mn>10</mn></mfrac><mo>=</mo><mn>30</mn><mo>%</mo></mrow></math></div>
+<details class="derive"><summary>Dari mana rumusnya?</summary>
+<div class="proofs"><div class="proofView"><div class="proofTrack">
+<section class="proof" data-proof="story" id="rumus-peluang-jeruk-story"><h4>Story Proof</h4>
+<p>Beri nomor 1 sampai 10 pada permen di toples. Nomor 1, 2, dan 3 adalah permen jeruk. Ukurannya sama dan isinya sudah diaduk, jadi kita anggap tidak ada nomor yang lebih mudah terambil. Setiap nomor mendapat bagian yang sama, yaitu 10%.</p><p>Menutup mata saja belum cukup untuk menjamin anggapan ini. Kalau permen jeruk lebih besar atau semuanya ada di atas, peluangnya bisa berubah.</p><p>Tiga permen jeruk membawa 10% + 10% + 10% = 30%.</p><p>Setelah satu permen mint dikeluarkan, tinggal 9 nomor. Bagian tiap nomor naik menjadi 1 dari 9. Jeruknya tetap 3, jadi peluangnya 3 dari 9, sekitar 33,3%.</p></section>
+<section class="proof" data-proof="rigorous" id="rumus-peluang-jeruk-rigorous"><h4>Rigorous Proof</h4>
+<p><b>Syarat dan klaim.</b> Ada 10 permen, 3 di antaranya permen jeruk, dan tiap permen sama mungkin terambil. <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>J</mi></mrow></math> adalah kejadian “yang terambil permen jeruk”. Klaimnya <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">P</mi><mo stretchy="false">(</mo><mi>J</mi><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><mo>/</mo><mn>10</mn></mrow></math>.</p>
+<ol><li>Sebut peluang tiap permen <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi></mrow></math>. Nilainya sama untuk semua permen karena itu anggapan kita.</li><li>Salah satu dari 10 permen pasti terambil, dan dua permen tidak bisa terambil sekaligus. Jadi <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>10</mn><mi>q</mi><mo>=</mo><mn>1</mn></mrow></math> dan <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi><mo>=</mo><mn>1</mn><mo>/</mo><mn>10</mn></mrow></math>.</li><li><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>J</mi></mrow></math> terjadi kalau permen nomor 1, 2, atau 3 terambil. Ketiganya tidak bisa terjadi bersamaan, jadi peluangnya dijumlahkan: <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">P</mi><mo stretchy="false">(</mo><mi>J</mi><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><mo>×</mo><mn>1</mn><mo>/</mo><mn>10</mn><mo>=</mo><mn>3</mn><mo>/</mo><mn>10</mn></mrow></math>.</li><li>Kalau satu permen mint dikeluarkan, langkah yang sama memberi <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>9</mn><mi>q</mi><mo>=</mo><mn>1</mn></mrow></math> dan <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">P</mi><mo stretchy="false">(</mo><mi>J</mi><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><mo>/</mo><mn>9</mn><mo>=</mo><mn>1</mn><mo>/</mo><mn>3</mn></mrow></math>.</li></ol><p><b>Artinya.</b> Pembilangnya jumlah hasil yang kamu cari. Pembaginya jumlah seluruh hasil yang masih mungkin. Rumus ini hanya berlaku kalau semua hasil sama mungkin. Aturan menjumlahkan peluang dibahas lengkap di §1.2.</p></section>
+</div></div></div></details></div></div></details>
+<section id="daftar"><div class="contents"><div><p class="eyebrow">Chapter 01</p><h2>Daftar isi</h2></div><div class="track"><progress max="7" value="0" aria-label="Halaman selesai"></progress><span class="progressText"></span></div></div>
+<div class="toc"><a class="lesson" href="himpunan.html" data-progress="1.1"><span class="sectionNo">1.1</span>
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="16" r="8"/><circle cx="20" cy="16" r="8"/></svg>
+<span class="tocText"><strong>Himpunan</strong> <small>Kamu mengambil satu kartu lalu melihat jenisnya. Apa saja yang bisa terjadi?</small></span><i></i></a><a class="lesson" href="dasar-peluang.html" data-progress="1.2"><span class="sectionNo">1.2</span>
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" fill="none"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="7"/><circle cx="16" cy="16" r="2"/></svg>
+<span class="tocText"><strong>Dasar teori peluang</strong> <small>Anak panah pasti mengenai papan. Berapa peluang setiap skor?</small></span><i></i></a><a class="lesson" href="bersyarat.html" data-progress="1.3"><span class="sectionNo">1.3</span>
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" fill="none"><rect x="5" y="6" width="13" height="19" rx="2"/><path d="M21 9l6 2-4 16-7-2"/></svg>
+<span class="tocText"><strong>Peluang bersyarat dan kebebasan</strong> <small>Dua kartu pertama sudah as. Berapa peluang dua kartu berikutnya juga as?</small></span><i></i></a><a class="lesson" href="peubah-acak.html" data-progress="1.4"><span class="sectionNo">1.4</span>
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 8H13M4 16H13M4 24H13M17 16H27M23 12L27 16L23 20"/></svg>
+<span class="tocText"><strong>Peubah acak</strong> <small>Lima puluh orang menjawab setuju atau tidak. Cukupkah kita mencatat satu angka?</small></span><i></i></a><a class="lesson" href="fungsi-distribusi.html" data-progress="1.5"><span class="sectionNo">1.5</span>
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 26H10V19H17V11H24V6H29"/></svg>
+<span class="tocText"><strong>Fungsi distribusi kumulatif</strong> <small>Tiga koin dilempar. Berapa peluang kepala muncul paling banyak dua kali?</small></span><i></i></a><a class="lesson" href="massa-dan-kepadatan.html" data-progress="1.6"><span class="sectionNo">1.6</span>
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 26C11 26 11 7 16 7S21 26 29 26Z"/></svg>
+<span class="tocText"><strong>Massa dan kepadatan peluang</strong> <small>Termometer meleset tepat 1 °C berpeluang nol. Kenapa meleset antara 0 dan 1 °C masih mungkin?</small></span><i></i></a><p class="lompat">Di buku, §1.7 berisi latihan (<i>Exercises</i>). Soalnya tidak disalin ke sini, jadi setelah §1.6 kita langsung ke §1.8.</p><a class="lesson" href="miscellanea.html" data-progress="1.8"><span class="sectionNo">1.8</span>
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 8H28M4 16H20M4 24H12"/><path d="M24 20V28M20 24H28"/></svg>
+<span class="tocText"><strong>Bonferroni dan lanjutannya</strong> <small>Empat klub mencatat 26 nama. Benarkah ada 26 siswa yang ikut?</small></span><i></i></a></div>
+</section></main><footer class="wrap"><span>Pendamping belajar untuk <i>Statistical Inference</i>, edisi kedua (2002), karya George Casella dan Roger L. Berger</span><a href="index.html#daftar">Daftar isi ↑</a></footer>
+</body></html>

@@ -1,0 +1,47 @@
+/* Two explanations inside every "Dari mana rumusnya?". proof.js adds the tabs. Without it both are shown in order. */
+.proofs{margin:0;color:var(--ink)}
+.proofTabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--edge);margin:0}
+.proofTabs button{appearance:none;-webkit-appearance:none;display:block;width:100%;min-width:0;min-height:46px;margin:0 0 -1px;padding:9px 4px 7px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;box-shadow:none;color:var(--quiet);font:600 15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:normal;text-align:center;text-transform:none;cursor:pointer;touch-action:manipulation}
+.proofTabs button:hover{border-color:transparent;background:var(--soft);color:var(--deep)}
+.proofTabs button[aria-selected=true]{border-bottom-color:var(--accent);color:var(--deep)}
+.proofTabs button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.proofTabs button:first-child::before{content:"\2190";content:"\2190" / "";margin-right:.4em}
+.proofTabs button:last-child::after{content:"\2192";content:"\2192" / "";margin-left:.4em}
+.proofTabs button[aria-selected=true]::before,.proofTabs button[aria-selected=true]::after{visibility:hidden}
+/* Both hints share one grid cell, so nothing below moves when the tab changes. */
+.prose .proofHint,.proofHint{display:grid;max-width:none;margin:9px 0 12px;color:var(--quiet);font-size:14px;line-height:1.45}
+.proofHint>span{grid-area:1/1}
+.proofHint>span:not(.on){visibility:hidden}
+.proofHint .byTouch{display:none}
+@media(any-pointer:coarse){.proofHint .byTouch{display:inline}.proofHint .byMouse{display:none}}
+.proof{display:flow-root;min-width:0;padding-bottom:4px}
+.proof[hidden]{display:none}
+.proof:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.proof h4{margin:0 0 8px;color:var(--deep);font:650 16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:normal}
+.proof+.proof{border-top:1px solid var(--line);margin-top:6px;padding-top:14px}
+.proofs.ready h4{display:none}
+.proofs.ready .proof+.proof{border-top:0;margin-top:0;padding-top:0}
+.prose .proof>p,.proof>p{max-width:none;margin:0 0 12px;font-size:16px;line-height:1.67;color:inherit}
+.proof .displayMath+p{margin-top:12px}
+.proof>.displayMath{margin-bottom:12px}
+.proof ol ul{margin:8px 0 0;padding-left:1.2em}
+.proof>details{margin:0 0 14px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.proof>details>summary{padding:11px 0;color:var(--accent);font-size:15px;font-weight:600;line-height:1.4;cursor:pointer}
+.proof>details>ol{padding-bottom:14px!important}
+.proofs.sliding .proofView{overflow:hidden}
+.proofs.sliding .proofTrack{display:flex;align-items:flex-start;width:200%}
+.proofs.sliding .proof{flex:none;width:50%}
+@media(max-width:740px){
+ .prose .proof>p,.proof>p{font-size:15px}
+ .proofTabs button{font-size:14px}
+ .proof>details{padding:0;border-width:1px 0 0;border-radius:0;background:none}
+}
+@media print{
+ .proofTabs,.proofHint{display:none!important}
+ .proofs h4,.proofs .proof[hidden]{display:block!important}
+ .proofs .proof+.proof{border-top:1px solid var(--line)!important;margin-top:6px!important;padding-top:14px!important}
+ details.coverMath::details-content,.proof>details::details-content{content-visibility:visible;display:block}
+}
+/* Practice code subheadings */
+#kode h3{margin:26px 0 8px;color:var(--deep);font-size:18px;line-height:1.4}
+#kode h3+p{margin-top:0}
