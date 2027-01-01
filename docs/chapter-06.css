@@ -1,0 +1,19 @@
+/* Khusus Bab 6. Gaya bersama ada di book.css. */
+.berdampingan{display:grid;gap:12px}
+.view .figure text.m{font-style:italic}
+.tab.rapat th,.tab.rapat td{padding-inline:6px}
+/* Chrome menyisakan ruang kosong di kanan akar. Peramban lain tidak, jadi aturan ini hanya untuk Chrome. */
+@supports (not (-webkit-hyphens:none)) and (not (-moz-appearance:none)){math msqrt{margin-inline-end:-.34em}}
+.lekat{white-space:nowrap}
+/* Rumus yang dipecah menjadi beberapa baris diberi jarak, supaya batas integral tidak menempel ke baris berikutnya. */
+.displayMath>math:not(:only-child){margin-block:.22em}
+.prose .tab th,.prose .tab td{overflow-wrap:normal;word-break:normal;hyphens:manual}
+.namaModel{margin:4px 0 10px;text-align:center}.namaModel small{display:block;color:var(--quiet);font-size:13px}.namaModel b{font-size:22px;color:var(--deep)}
+@media(max-width:340px){.equation .displayMath.displayMath math{font-size:.95em}}
+.prose>p+h3,.prose>ul+h3,.prose>ol+h3,.prose>.tabel+h3{margin-top:30px}
+math msqrt:has(mfrac){margin-inline-end:0}
+/* Ketiga keterangan sampul ditumpuk di sel yang sama, supaya tombolnya tidak bergeser. */
+.tumpuk{display:grid}.tumpuk>*{grid-area:1/1}.tumpuk>[aria-hidden]{visibility:hidden}
+[data-lab=catatan] .ket{font-variant-numeric:tabular-nums}
+[data-lab=catatan] .tally3>*{display:block}
+.undi{font-weight:600}
