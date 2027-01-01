@@ -1,0 +1,9 @@
+/* Khusus Bab 2. Gaya bersama ada di book.css. */
+.berdampingan{display:grid;gap:12px}
+.view .figure text.m{font-style:italic}
+.tab.rapat th,.tab.rapat td{padding-inline:6px}
+/* Chrome menyisakan ruang kosong di kanan akar. Peramban lain tidak, jadi aturan ini hanya untuk Chrome. */
+@supports (not (-webkit-hyphens:none)) and (not (-moz-appearance:none)){math msqrt{margin-inline-end:-.34em}}
+.lekat{white-space:nowrap}
+/* Rumus yang dipecah menjadi beberapa baris diberi jarak, supaya batas integral tidak menempel ke baris berikutnya. */
+.displayMath>math:not(:only-child){margin-block:.22em}
