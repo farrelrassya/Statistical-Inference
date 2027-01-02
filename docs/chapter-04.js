@@ -161,15 +161,15 @@ define('marginalDadu','4.1',0,'marginal-dadu','Satu angka saja','Pilih angka dan
 }])
 
 define('geserSel','4.1',0,'geser-sel','Marginal tidak cukup','Geser isi satu sel.',[
-  [{k:2},'Tabel pertama','Baris atas berisi 4 titik dan kolom kiri berisi 6 titik. Peluang X = Y adalah 6/12.','Pindahkan satu titik'],
-  [{k:1},'Tabel kedua','Jumlah di pinggir sama persis. Tetapi peluang X = Y turun menjadi 4/12.','Kosongkan sel kiri atas'],
-  [{k:0},'Sel kiri atas kosong','Jumlah di pinggir masih sama. Peluang X = Y tinggal 2/12. Tekan “Atur sendiri” untuk mencoba semuanya.']
+  [{k:2},'Tabel pertama','Baris atas berisi 4 titik dan kolom kiri berisi 6 titik. Peluang X = Y adalah 6/12. Sesudah ini dua titik bergerak berlawanan: satu titik atas ke kanan dan satu titik bawah ke kiri.','Pindahkan dua titik'],
+  [{k:1},'Tabel kedua','Satu titik atas pindah ke kanan, satu titik bawah pindah ke kiri. Kedua kotak X = Y masing-masing kehilangan satu titik, jadi isinya turun dari 6 ke 4 dan peluangnya 4/12. Jumlah di pinggir sama persis, karena kedua gerakan saling mengimbangi.','Kosongkan sel kiri atas'],
+  [{k:0},'Sel kiri atas kosong','Dua gerakan itu diulang sekali lagi. Jumlah di pinggir masih sama. Peluang X = Y tinggal 2/12. Tekan “Atur sendiri” untuk mencoba semuanya.']
 ],()=>[range('k','Titik di sel (0, 0)',0,4,2),({k})=>{
   const T=[[k,4-k],[6-k,2+k]],X=j=>62+j*88,Y=i=>34+i*66;let s=teks(106,14,'y = 0',tengah+' font-size="14"')+teks(194,14,'y = 1',tengah+' font-size="14"')+teks(274,14,'jumlah',tengah+' font-size="13" class="q"')
   T.forEach((r,i)=>{s+=teks(50,Y(i)+36,'x = '+i,kanan+' font-size="14"');r.forEach((n,j)=>{const sama=i===j;s+=kotak(X(j),Y(i)-8,84,62,`fill="${sama?'#fff6e0':'#fff'}" stroke="${sama?'var(--contrast)':'var(--edge)'}" stroke-width="${sama?2:1}"`)+seq(n,q=>`<circle cx="${X(j)+18+24*(q%3)}" cy="${Y(i)+8+28*Math.floor(q/3)}" r="7" fill="var(--accent)"/>`).join('')});s+=teks(274,Y(i)+30,sum(r),tengah+' font-size="17" font-weight="700"')})
   s+=teks(50,178,'jumlah',kanan+' font-size="13" class="q"')+[0,1].map(j=>teks(X(j)+42,179,T[0][j]+T[1][j],tengah+' font-size="17" font-weight="700"')).join('')+teks(274,179,12,tengah+' font-size="17" font-weight="700"')
   return [hint('Satu titik berpeluang 1/12. Dua kotak bertepi tebal adalah sel dengan X = Y: keduanya 0, atau keduanya 1.')+svg(312,188,s,`Tabel dua kali dua. Baris x = 0 berisi ${k} dan ${4-k}. Baris x = 1 berisi ${6-k} dan ${2+k}. Jumlah baris 4 dan 8, jumlah kolom 6 dan 6.`)+metrics(['P(X = Y)',pecahan(2+2*k,12),`${k} + ${2+k} = ${2+2*k} dari 12`],['P(X = 0) dan P(Y = 0)','1/3 dan 1/2','tidak berubah']),
-    `Isi selnya berubah, tetapi jumlah baris tetap 4 dan 8, dan jumlah kolom tetap 6 dan 6.${k===2?' Tabel ini bisa dibuat dari dua dadu: X = 1 kalau dadu pertama lebih dari 2, Y = 1 kalau dadu kedua genap.':''}`]
+    `Isi selnya berubah, tetapi jumlah baris tetap 4 dan 8, dan jumlah kolom tetap 6 dan 6.${k===2?'':` Dibanding tabel pertama, ${Math.abs(k-2)} titik atas pindah ke ${k<2?'kanan':'kiri'} dan ${Math.abs(k-2)} titik bawah pindah ke ${k<2?'kiri':'kanan'}.`}${k===2?' Tabel ini bisa dibuat dari dua dadu: X = 1 kalau dadu pertama lebih dari 2, Y = 1 kalau dadu kedua genap.':''}`]
 }])
 
 // P(X + Y ≥ c) dan luas daerahnya untuk kepadatan 6xy² di persegi satuan.
@@ -202,11 +202,14 @@ define('segitiga','4.1',0,'segitiga','Batas irisan','Geser irisan tegak.',[
 }])
 // §4.2 Distribusi bersyarat dan kebebasan
 const KEDAI=[[2,2,0],[3,4,3],[0,0,4]],HARGA=[10,20,30]
+const NILAI=[['0 topping','1 topping','2 topping'],['10 ribu','20 ribu','30 ribu']]
 define('saringTabel','4.2',0,'saring','Saring tabel','Pilih yang diketahui.',[
   [{a:0,k:0},'Tanpa topping','Dari 18 pembeli, tinggal 4. Dua membayar 10 ribu dan dua membayar 20 ribu. Jadi peluangnya masing-masing 1/2.','Ganti ke satu topping'],
   [{a:0,k:1},'Satu topping','Sekarang 10 pembeli tersisa. Peluang membayar lebih dari 10 ribu adalah (4 + 3)/10 = 7/10.','Balik: bayarannya 30 ribu'],
   [{a:1,k:2},'Yang diketahui bayarannya','Kolom 30 ribu berisi 7 pembeli. Tiga memesan satu topping dan empat memesan dua. Pembaginya sekarang 7. Tekan “Atur sendiri” untuk mencoba kelompok lain.']
-],()=>[pick('a','Yang sudah diketahui',['Banyak topping x','Bayaran y'],0)+pick('k','Nilainya',['0 topping, atau 10 ribu','1 topping, atau 20 ribu','2 topping, atau 30 ribu'],0),({a,k})=>{
+],()=>[pick('a','Yang sudah diketahui',['Banyak topping x','Bayaran y'],0)+pick('k','Banyak topping',NILAI[0],0),({a,k})=>{
+  // Nama pilihan dan judul kelompoknya mengikuti jenis keterangan, juga untuk pembaca layar.
+  const pilihan=$('[name=k]',document.querySelector('[data-lab=saringTabel]')).closest('fieldset');$('legend',pilihan).textContent=+a?'Bayaran':'Banyak topping';$$('label span',pilihan).forEach((s,i)=>{s.textContent=NILAI[+a][i]})
   const baris=+a===0,isi=baris?KEDAI[k]:KEDAI.map(r=>r[k]),n=sum(isi),nama=baris?`dengan ${k} topping`:`yang membayar ${HARGA[k]} ribu`,X=j=>70+j*66,Y=i=>38+i*48;let s=teks(168,13,'bayaran y, ribu rupiah',tengah+' font-size="13" class="q"')+teks(2,13,'topping x','font-size="13" class="q"')+teks(288,32,'jumlah',tengah+' font-size="13" class="q"')
   HARGA.forEach((h,j)=>{s+=teks(X(j)+31,32,h,tengah+' font-size="14"')})
   KEDAI.forEach((r,i)=>{s+=teks(56,Y(i)+29,i,kanan+' font-size="14"')+teks(288,Y(i)+29,sum(r),tengah+' font-size="15"');r.forEach((c,j)=>{const t=baris?i===+k:j===+k;s+=kotak(X(j),Y(i),62,46,`fill="${t?'#fff6e0':'#fff'}" stroke="${t?'var(--contrast)':'var(--line)'}" stroke-width="${t?2:1}"`)+seq(c,q=>`<circle cx="${X(j)+(c===1?31:20+22*(q%2))}" cy="${Y(i)+(c<3?23:14+18*Math.floor(q/2))}" r="6.5" fill="${t?'var(--accent)':'#fff'}" stroke="${t?'var(--accent)':'var(--edge)'}" stroke-width="1.5"/>`).join('')})})
@@ -284,8 +287,9 @@ define('jumlahNormal','4.2',0,'jumlah-normal','Jumlah dua normal','Geser simpang
 // §4.3 Transformasi dua peubah
 define('jumlahPoisson','4.3',0,'pesanan','Total pesanan','Pilih total.',[
   [{a:2,b:1,u:3},'Total 3 pesanan','Empat pasangan memberi total 3. Jumlah peluangnya sekitar 0,2240. Itu sama dengan Poisson dengan rata-rata 3.','Ganti ke total 0'],
-  [{a:2,b:1,u:0},'Tidak ada pesanan','Hanya satu pasangan, yaitu (0, 0). Peluangnya sekitar 0,0498.','Naikkan rata-rata aplikasi ke 3'],
-  [{a:2,b:3,u:5},'Rata-rata total 5','Sekarang rata-ratanya 2 + 3 = 5. Total 5 datang dari enam pasangan. Tekan “Atur sendiri” untuk mengubah kedua jalur.']
+  [{a:2,b:1,u:0},'Tidak ada pesanan','Hanya satu pasangan, yaitu (0, 0). Rata-rata totalnya 2 + 1 = 3, jadi peluangnya sekitar 0,0498.','Naikkan rata-rata aplikasi ke 3'],
+  [{a:2,b:3,u:0},'Masih bertanya total 0','Yang berubah hanya rata-rata aplikasi, dari 1 ke 3. Rata-rata totalnya menjadi 2 + 3 = 5. Peluang total 0 turun dari 0,0498 ke 0,0067.','Tanyakan total 5'],
+  [{a:2,b:3,u:5},'Sekarang tepat 5 pesanan','Rata-ratanya tetap 5. Yang berganti hanya pertanyaannya. Total 5 datang dari enam pasangan, dan jumlah peluangnya sekitar 0,1755. Tekan “Atur sendiri” untuk mengubah kedua jalur.']
 ],()=>[range('a','Rata-rata telepon θ',.5,4,2,'',.5)+range('b','Rata-rata aplikasi λ',.5,4,1,'',.5)+range('u','Total u',0,8,3),({a,b,u})=>{
   const n=9,X=x=>46+(x+.5)*28,Y=y=>238-(y+.5)*25,P=(x,y)=>poi(a,x)*poi(b,y),m=Math.max(...seq(n,x=>Math.max(...seq(n,y=>P(x,y))))),l=a+b,pu=poi(l,u);let s=garis(46,238,298,238,'stroke="var(--ink)" stroke-width="1.5"')+garis(46,20,46,238,'stroke="var(--ink)" stroke-width="1.5"')+teks(172,272,'telepon x',tengah+' font-size="13" class="q"')+teks(2,12,'aplikasi y','font-size="13" class="q"')
   s+=garis(X(-.5),Y(u+.5),X(u+.5),Y(-.5),'stroke="var(--contrast)" stroke-width="16" stroke-opacity=".16" stroke-linecap="round"')
@@ -381,13 +385,13 @@ define('poissonGamma','4.4',0,'poisson-gamma','Rata-rata yang acak','Ubah bentuk
 }])
 
 define('khiLab','4.4',0,'khi-nonpusat','Khi-kuadrat nonpusat','Geser λ.',[
-  [{p:4,l:0},'λ = 0','K pasti 0. Jadi hanya ada khi-kuadrat dengan 4 derajat bebas. Rata-ratanya 4.','Naikkan λ ke 2'],
-  [{p:4,l:2},'λ = 2','Sekarang beberapa khi-kuadrat dicampur. Rata-ratanya 4 + 2 × 2 = 8.','Naikkan λ ke 5'],
+  [{p:4,l:0},'λ = 0','K mengikuti Poisson dengan rata-rata λ. Untuk λ = 0, yaitu kasus batasnya, K pasti 0. Derajat bebasnya 4 + 2 × 0 = 4, jadi tidak ada yang dicampur. Rata-ratanya 4.','Naikkan λ ke 2'],
+  [{p:4,l:2},'λ = 2','Sekarang K bisa 0, 1, 2, dan seterusnya. Setiap K memberi khi-kuadrat dengan derajat bebas 4 + 2K, lalu semuanya dicampur. Rata-ratanya 4 + 2 × 2 = 8.','Naikkan λ ke 5'],
   [{p:4,l:5},'λ = 5','Bobotnya pindah ke derajat bebas yang lebih besar. Rata-ratanya 14, dan sebarannya lebih lebar. Tekan “Atur sendiri” untuk mencoba.']
 ],()=>[range('p','Derajat bebas p',2,8,4)+range('l','Parameter λ',0,5,2,'',.5),({p,l})=>{
   const K=l===0?1:25,w=seq(K,k=>poi(l,k)),f=x=>sum(w.map((q,k)=>q*gammaPdf(p/2+k,2)(x))),T=40,m=[.1,.2,.5].find(v=>v>=Math.max(...seq(81,i=>f(i/2)))-1e-9),B=bidang(0,T,m,{tx:[0,10,20,30,40],ty:[0,m/2,m],lab:'x',h:206}),r=p+2*l,ek=Math.max(0,sum(w.map((q,k)=>q*gammaInc(p/2+k,T/2)[1])))
   return [hint(`Panah menunjuk rata-rata. ${l===0?'Hanya ada satu komponen, jadi kurvanya tepat.':'Kurva tipis hanya digambar untuk komponen dengan bobot paling sedikit 0,01. Kurva tebal juga menjumlahkan komponen yang lebih kecil, sampai K = 24. Rumusnya punya tak hingga banyak suku, tetapi sisanya terlalu kecil untuk terlihat.'} Peluang di kanan 40 ${ekorTeks(ek)}.`)+svg(312,206,B.latar+luasan(f,B.X,B.Y,0,T,'fill="var(--gold)" fill-opacity=".5" stroke="var(--contrast)" stroke-width="2.5"',200)+B.sumbu+(l===0?'':w.map((q,k)=>q<.01?'':kurva(x=>q*gammaPdf(p/2+k,2)(x),B.X,B.Y,0,T,'stroke="var(--accent)" stroke-width="1.3"',160)).join(''))+garis(B.X(r),B.Y(0)-30,B.X(r),B.Y(0)-9,'stroke="var(--ink)" stroke-width="2.5"')+`<path d="M${B.X(r).toFixed(1)} ${(B.Y(0)-1).toFixed(1)}l-6 -10h12z" fill="var(--ink)"/>`,`Kepadatan khi-kuadrat nonpusat dengan p = ${p} dan λ = ${number(l,1)}. Rata-ratanya ${number(r,1)}.`)+kunci(l===0?[['Khi-kuadrat biasa','var(--gold)']]:[['Campuran','var(--gold)'],['Komponen dikali bobot','var(--accent)']])+metrics(['Rata-rata',number(r,1),`${p} + 2 × ${number(l,1)}`],['Ragam',number(2*p+8*l,1),`2 × ${p} + 8 × ${number(l,1)}`]),
-    l===0?`Ini khi-kuadrat biasa dengan ${p} derajat bebas.`:`Bobot terbesar ada di K = ${daftar([...new Set([Math.ceil(l)-1,Math.floor(l)])].map(String))}, yaitu derajat bebas ${daftar([...new Set([Math.ceil(l)-1,Math.floor(l)])].map(k=>String(p+2*k)))}.`]
+    l===0?`λ = 0 adalah kasus batas. K pasti 0, jadi ini khi-kuadrat biasa dengan ${p} derajat bebas.`:`Bobot terbesar ada di K = ${daftar([...new Set([Math.ceil(l)-1,Math.floor(l)])].map(String))}, yaitu derajat bebas ${daftar([...new Set([Math.ceil(l)-1,Math.floor(l)])].map(k=>String(p+2*k)))}.`]
 }])
 
 define('betaBinomial','4.4',0,'beta-binomial','Peluang yang acak','Ubah α dan β.',[
@@ -461,14 +465,14 @@ define('parabolaLab','4.5',0,'parabola','Pita melengkung','Geser dasar parabola.
 
 define('normalDua','4.5',0,'normal-dua','Normal bivariat','Geser korelasi.',[
   [{r:.8,x:1.5},'Korelasi 0,8, x = 1,5','Pusat sebaran Y pindah ke 0,8 × 1,5 = 1,2. Simpangan bakunya mengecil dari 1 menjadi 0,6.','Ubah korelasi ke 0'],
-  [{r:0,x:1.5},'Korelasi 0','Kurvanya lingkaran. Mengetahui x tidak mengubah sebaran Y sama sekali.','Ubah korelasi ke −0,8'],
+  [{r:0,x:1.5},'Korelasi 0','Gambar atas: kedua kurva tertutup menjadi lingkaran, dan garis rata-rata Y mendatar di 0. Gambar bawah: kurva kuning, sebaran Y setelah x diketahui, berimpit dengan garis putus-putus, yaitu marginal Y. Jadi mengetahui x tidak mengubah sebaran Y.','Ubah korelasi ke −0,8'],
   [{r:-.8,x:1.5},'Korelasi −0,8','Elipsnya miring turun. Pusat sebaran Y sekarang −1,2. Simpangan bakunya 0,6, sama seperti untuk 0,8. Tekan “Atur sendiri” untuk mencoba.']
 ],()=>[range('r','Korelasi ρ',-.9,.9,.8,'',.1)+range('x','Nilai x yang diketahui',-2,2,1.5,'',.5),({r,x})=>{
   const q=Math.sqrt(1-r*r),m=nol(r*x),D=datar(-3,3,-3,3,{tx:[-2,0,2],ty:[-2,0,2],h:216,kiri:80,ujung:230}),{X,Y}=D,L=k=>seq(73,i=>{const a=i*Math.PI/36;return [k*Math.cos(a),k*(r*Math.cos(a)+q*Math.sin(a))]}),B=bidang(-4,4,1,{tx:[-4,-2,0,2,4],ty:[0,.5,1],lab:'y',h:176}),h=y=>gauss((y-m)/q)/q
   const g1=svg(312,216,poligon(L(2),X,Y,'fill="var(--selected)" stroke="var(--accent)" stroke-width="2"')+poligon(L(1),X,Y,'fill="#c9c7f0" stroke="var(--accent)" stroke-width="2"')+garis(X(-3),Y(-3*r),X(3),Y(3*r),'stroke="var(--contrast)" stroke-width="2" stroke-dasharray="6 4"')+garis(X(x),Y(-3),X(x),Y(3),'stroke="var(--contrast)" stroke-width="2.5"')+titik(X(x),Y(m),true,'var(--contrast)',5)+D.sumbu,`Dua kurva kepadatan sama untuk korelasi ${number(r,1)}. Garis tegak di x = ${number(x,1)}, pusat y di ${number(m,2)}.`)
   const g2=svg(312,176,B.latar+luasan(h,B.X,B.Y,-4,4,'fill="var(--gold)" fill-opacity=".55" stroke="var(--contrast)" stroke-width="2.5"',160)+B.sumbu+kurva(gauss,B.X,B.Y,-4,4,'stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 4"'),`Sebaran Y setelah x diketahui berpusat di ${number(m,2)} dengan simpangan baku ${number(q,3)}.`)
-  return [hint('Di setiap kurva tertutup, kepadatannya sama. Garis tegak: x yang diketahui. Garis putus-putus cokelat: rata-rata Y untuk setiap x. Gambar kedua: sebaran Y. Kedua ekornya masih berlanjut di luar −4 sampai 4.')+'<div class="berdampingan">'+g1+g2+'</div>'+kunci([['Setelah x diketahui','var(--gold)'],['Sebelum x diketahui, putus-putus','var(--accent)']])+metrics([`E(Y | X = ${number(x,1)})`,number(m,2),`${number(r,1)} × ${number(x,1)}`],['Simpangan baku bersyarat',bulatkan(q,3),`√(1 − ${number(r*r,2)})`]),
-    r===0?'Korelasinya 0. Karena (X, Y) normal bivariat, X dan Y bebas.':`Ragam Y turun dari 1 menjadi ${number(1-r*r,2)}. Penurunan ini sama untuk semua x.`]
+  return [hint('Di setiap kurva tertutup, kepadatannya sama. Garis tegak: x yang diketahui. Garis putus-putus cokelat: rata-rata Y untuk setiap x. Gambar kedua: sebaran Y. Kedua ekornya masih berlanjut di luar −4 sampai 4.')+'<div class="berdampingan">'+g1+g2+'</div>'+kunci([['Setelah x diketahui','var(--gold)'],['Marginal Y, putus-putus','var(--accent)']])+metrics([`E(Y | X = ${number(x,1)})`,number(m,2),`${number(r,1)} × ${number(x,1)}`],['Simpangan baku bersyarat',bulatkan(q,3),`√(1 − ${number(r*r,2)})`]),
+    r===0?'Korelasinya 0, jadi kedua kurva di gambar bawah berimpit untuk setiap x. Karena (X, Y) normal bivariat, X dan Y bebas.':`Ragam Y turun dari 1 menjadi ${number(1-r*r,2)}. Penurunan ini sama untuk semua x.`]
 }])
 // §4.6 Distribusi multivariat
 define('kubusLab','4.6',0,'kubus','Sumbangan setiap suku','Ubah batasnya.',[
@@ -628,16 +632,16 @@ define('duaAmplop','4.9',0,'dua-amplop','Isi yang tetap','Simpan atau tukar.',[
 
 const LIHAT=[50,100,200,400]
 define('amplopDiskret','4.9',0,'amplop-peluang','Model diskret','Pilih isi yang terlihat.',[
-  [{x:1,a:60,b:25},'Kamu melihat 100 ribu','Bobot 50 ribu adalah 0,6, lebih dari dua kali bobot 100 ribu, yaitu 0,25. Jadi simpan. Rata-rata amplop lain sekitar 94,1 ribu.','Ganti ke 200 ribu'],
-  [{x:2,a:60,b:25},'Kamu melihat 200 ribu','Bobotnya 0,25 dan 0,15. 0,25 kurang dari dua kali 0,15. Jadi tukar. Rata-rata amplop lain 212,5 ribu.','Ganti ke 400 ribu'],
+  [{x:1,a:60,b:25},'Kamu melihat 100 ribu','Kamu memegang 100 ribu. Peluang awalnya 0,60 untuk M = 50, jadi amplopmu yang besar, dan 0,25 untuk M = 100, jadi amplopmu yang kecil. Itu bobotnya. Setelah isinya terlihat, bagi dengan jumlahnya, 0,85. Peluang amplopmu kecil menjadi 0,25/0,85, sekitar 0,294. Karena 0,60 lebih dari 2 × 0,25, simpan. Rata-rata amplop lain sekitar 94,1 ribu.','Ganti ke 200 ribu'],
+  [{x:2,a:60,b:25},'Kamu melihat 200 ribu','Kamu memegang 200 ribu. Bobotnya 0,25 kalau amplopmu yang besar, dan 0,15 kalau amplopmu yang kecil. Karena 0,25 kurang dari 2 × 0,15, tukar. Rata-rata amplop lain 212,5 ribu.','Ganti ke 400 ribu'],
   [{x:3,a:60,b:25},'Kamu melihat 400 ribu','Amplop kecil tidak pernah berisi 400 ribu. Jadi ini pasti amplop besar. Simpan. Tekan “Atur sendiri” untuk mencoba.']
 ],()=>[pick('x','Isi yang kamu lihat',LIHAT.map(v=>v+' ribu'),1)+range('a','Peluang M = 50, dalam %',0,100,60,'%',5)+range('b','Peluang M = 100 yang diinginkan, dalam %',0,100,25,'%',5),({x:i,a,b:w})=>{
   const b=Math.min(w,100-a),c=100-a-b,P={50:a,100:b,200:c},x=LIHAT[i],u=P[x]||0,v=P[x/2]||0,T=u+v,e=T?(2*x*u+x/2*v)/T:0,X=skala(0,100,16,296)
   const batas=w>b?`Jumlah peluang harus 100%, jadi M = 100 dibatasi menjadi ${b}%. `:''
   const g=[[u,`M = ${x}, amplopmu kecil`,UNGU],[v,`M = ${x/2}, amplopmu besar`,EMAS]].map(([q,n,o],k)=>teks(16,18+k*52,`${n}: ${number(q/100,2)}`,'font-size="14"')+(q?kotak(X(0),26+k*52,X(q)-X(0),18,o):garis(X(0),26+k*52,X(0),44+k*52,'stroke="var(--ink)" stroke-width="2"'))).join('')+garis(16,102,296,102,'stroke="var(--ink)"')+[0,.5,1].map(t=>teks(Math.min(X(t*100),310-number(t).length*3.7),120,number(t),tengah+' font-size="13"')).join('')
   const putus=T===0?'tidak mungkin':e>x?'tukar':e<x?'simpan':'seri'
-  return [hint(`${batas}Peluang M: 50 ribu ${a}%, 100 ribu ${b}%, 200 ribu ${c}%. Batang: bobot kedua penjelasan untuk angka yang kamu lihat, sebelum dibagi dengan jumlahnya.`)+svg(312,126,g,`Bobot amplop kecil ${number(u/100,2)}, bobot amplop besar ${number(v/100,2)}.`)+metrics(['Rata-rata amplop lain',T?bulatkan(e,1)+' ribu':'tidak ada',T?`kamu melihat ${x} ribu`:'peluang melihatnya 0'],['Peluang amplopmu kecil',T?bulatkan(u/T,3):'tidak ada',T?`${number(u/100,2)} ÷ ${number(T/100,2)}`:'']),
-    T===0?`Dengan peluang ini, angka ${x} ribu tidak pernah muncul. Jadi tidak ada keputusan yang perlu dibuat.`:putus==='seri'?'Seri: menukar dan menyimpan memberi rata-rata yang sama.':`Lebih baik ${putus}. Bobot amplop besar ${number(v/100,2)} ${v<2*u?'kurang':'lebih'} dari dua kali bobot amplop kecil, 2 × ${number(u/100,2)} = ${number(2*u/100,2)}.`]
+  return [hint(`${batas}Peluang M: 50 ribu ${a}%, 100 ribu ${b}%, 200 ribu ${c}%. Batang: peluang awal untuk dua nilai M yang mungkin, kalau amplopmu kecil atau besar. Faktor ½ untuk memilih amplop tidak digambar. Batangnya belum dibagi dengan jumlahnya.`)+svg(312,126,g,`Kamu memegang ${x} ribu. Bobotnya ${number(u/100,2)} kalau amplop yang kamu pegang kecil, dan ${number(v/100,2)} kalau amplop yang kamu pegang besar. ${T?`Peluang memegang yang kecil ${number(u/100,2)} dibagi ${number(T/100,2)}.`:'Angka ini tidak mungkin terlihat.'}`)+metrics(['Rata-rata amplop lain',T?bulatkan(e,1)+' ribu':'tidak ada',T?`kamu melihat ${x} ribu`:'peluang melihatnya 0'],['Peluang amplopmu kecil',T?bulatkan(u/T,3):'tidak ada',T?`${number(u/100,2)} ÷ ${number(T/100,2)}`:'']),
+    T===0?`Dengan peluang ini, angka ${x} ribu tidak pernah muncul. Jadi tidak ada keputusan yang perlu dibuat.`:putus==='seri'?'Seri: menukar dan menyimpan memberi rata-rata yang sama.':`Lebih baik ${putus}. Bobot kalau amplopmu besar ${number(v/100,2)}, ${v<2*u?'kurang':'lebih'} dari dua kali bobot kalau amplopmu kecil, 2 × ${number(u/100,2)} = ${number(2*u/100,2)}.`]
 }])
 
 define('amplopKontinu','4.9',0,'amplop-kurva','Model kontinu','Geser angka yang terlihat.',[

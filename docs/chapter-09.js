@@ -186,8 +186,9 @@ if($('main'))rapikanStatus.observe($('main'),{childList:true,subtree:true})
 define('ujungLab','9.1',0,'ujung-selang','Ujung yang ikut dan yang tidak','Ganti bentuk selangnya atau geser calon beratnya.',[
   [{b:0,v:21},'Di tengah selang','21 kg ada di antara 20,3 dan 22,3. Ia masuk, apa pun jenis kurungnya.','Geser calonnya ke 22,3'],
   [{b:0,v:22.3},'Tepat di ujung kanan','Kurung siku, jadi ujungnya ikut. 22,3 masuk.','Ganti menjadi kurung biasa'],
-  [{b:1,v:22.3},'Ujungnya dilepas','Kurung biasa, jadi 22,3 tidak masuk. Nilai yang sedikit lebih kecil, misalnya 22,2, masih masuk.','Pakai batas atas saja'],
-  [{b:3,v:18},'Hanya batas atas','Sekarang 18 kg juga masuk, karena sisi kirinya tidak dibatasi. Tekan “Atur sendiri” untuk mencoba.']
+  [{b:1,v:22.3},'Ujungnya dilepas','Kurung biasa, jadi 22,3 tidak masuk. Nilai yang sedikit lebih kecil, misalnya 22,2, masih masuk.','Batas atas saja, kurung siku'],
+  [{b:3,v:22.3},'Hanya batas atas','Bentuknya menjadi (−∞; 22,3]. Kurung di kanan kembali siku, jadi 22,3 ikut lagi. Calonnya belum digeser.','Geser calonnya ke 18'],
+  [{b:3,v:18},'Jauh di kiri','Bentuk selangnya tetap. 18 kg juga masuk, karena sisi kirinya tidak dibatasi. Tekan “Atur sendiri” untuk mencoba.']
 ],()=>[pick('b','Bentuk selang',['[20,3; 22,3]','(20,3; 22,3)','[20,3; 22,3)','(−∞; 22,3]','[20,3; ∞)'],0)+range('v','Calon berat μ',18,24,21,' kg',.1),({b,v})=>{
   const V=Math.round(v*10),lo=b===3?-Infinity:203,hi=b===4?Infinity:223,kiriIkut=b!==1,kananIkut=b===0||b===3,masuk=(V>lo||(V===lo&&kiriIkut))&&(V<hi||(V===hi&&kananIkut)),X=skala(180,240,22,290),y=64,nama=['[20,3; 22,3]','(20,3; 22,3)','[20,3; 22,3)','(−∞; 22,3]','[20,3; ∞)'][b]
   const a=b===3?10:X(203),z=b===4?302:X(223)
@@ -296,7 +297,7 @@ const TANGGA=seq(11,t=>bawahBino(10,t,.05)),sampaiBino=(n,k,p)=>k<0?0:k>=n?1:bet
 const panahPilih=(x,y,arah)=>`<path d="M${x.toFixed(1)} ${y.toFixed(1)}${['l-6 -11h12z','l-11 -6v12z','l11 -6v12z'][arah]}" fill="var(--gold)" stroke="var(--contrast)" stroke-width="1.5"/>`
 define('tanggaLab','9.2',0,'tangga-biji','Tangga untuk sepuluh biji','Pilih yang dikunci, lalu geser peluang tumbuh atau banyaknya biji yang tumbuh.',[
   [{c:0,p:60,t:8},'Peluang yang diuji 0,6','Hasil 0 sampai 8 lolos. Peluangnya sekitar 0,954. Kalau berhenti di 7, peluangnya baru sekitar 0,833.','Naikkan p₀ sedikit, ke 0,65'],
-  [{c:0,p:65,t:8},'Tangganya naik satu anak','Sekarang 8 tidak cukup lagi, jadi hasil 9 ikut lolos.','Kunci hasilnya di 8 biji'],
+  [{c:0,p:65,t:8},'Tangganya naik satu anak','Untuk p₀ = 0,65, hasil 0 sampai 8 baru berpeluang sekitar 91,4%. Supaya sedikitnya 95%, hasil 9 ikut diloloskan, dan jumlahnya menjadi sekitar 98,65%. Hasil 8 tetap lolos.','Kunci hasilnya di 8 biji'],
   [{c:1,p:65,t:8},'Baca mendatar','Semua p₀ di atas sekitar 0,493 lolos untuk 8 biji. Bulatan kosong: titik itu sendiri tidak ikut.','Kalau semua 10 biji tumbuh'],
   [{c:1,p:65,t:10},'Sepuluh dari sepuluh','Batas bawahnya sekitar 0,741, bukan 1. p₀ = 0,65 sekarang ditolak. Tekan “Atur sendiri” untuk mencoba.']
 ],()=>[pick('c','Yang dikunci',['p₀','hasil t'],0)+range('p','Peluang tumbuh yang diuji p₀',0,100,60,'%')+range('t','Biji yang tumbuh t',0,10,8,' dari 10'),({c,p,t})=>{
@@ -415,9 +416,9 @@ define('duaSelangLab','9.2',0,'dua-selang','Data yang sama, prior yang berbeda',
 const LAMD=[.001,.3,.6,3,10,20],teliti=(v,d=3)=>{const r=Math.round(v*10)/10;return number(v,Math.abs(v-r)<.0005&&Math.abs(v-r)>1e-9?d+1:d)}
 define('silangLab','9.2',0,'dua-kunci','Dua cara menilai satu selang','Kalau data dikunci, hanya y yang dipakai. Kalau λ dikunci, hanya λ yang dipakai.',[
   [{q:0,s:0,y:6,l:2},'Datanya dikunci','6 salah ketik. Berapa massa posterior di dalam selang Garwood? Sekitar 0,947, lebih dari 0,90.','Coba 54 salah ketik'],
-  [{q:0,s:0,y:54,l:2},'54 salah ketik','Sekarang massanya sekitar 0,862. Selang Garwood tidak pernah menjanjikan 0,90 menurut ukuran ini.','Sekarang kunci λ = 0,6'],
-  [{q:1,s:1,y:6,l:2},'λ dikunci di 0,6','Batang ungu: hasil yang menghasilkan selang kredibel yang memuat 0,6. Jumlah peluangnya sekitar 0,895.','Nilai selang Garwood'],
-  [{q:1,s:0,y:6,l:2},'λ sama, selang Garwood','Hasil 2 sekarang ikut. Jumlahnya sekitar 0,940. Tekan “Atur sendiri” untuk mencoba.']
+  [{q:0,s:0,y:54,l:2},'54 salah ketik','Sekarang massanya sekitar 0,862. Selang Garwood tidak pernah menjanjikan 0,90 menurut ukuran ini.','Kunci λ = 0,6, tetap Garwood'],
+  [{q:1,s:0,y:6,l:2},'λ dikunci di 0,6, masih Garwood','Selang yang dinilai tetap Garwood. Sekarang λ yang tetap, dan yang diulang adalah mengambil data baru lalu membuat selangnya. Batang ungu: hasil yang selang Garwood‑nya memuat 0,6, yaitu 2 sampai 10. Jumlah peluangnya sekitar 0,940.','Ganti ke selang kredibel'],
+  [{q:1,s:1,y:6,l:2},'λ sama, selang kredibel','Hanya cara membuat selangnya yang berganti. Dengan cara kredibel, hasil 2 memberi selang yang tidak memuat 0,6. Jadi tinggal hasil 3 sampai 10, dan jumlah peluangnya sekitar 0,895. Artinya, kalau λ = 0,6 dan datanya diambil berulang kali, selang buatan cara Garwood memuat 0,6 di sekitar 94% ulangan. Dengan cara kredibel, sekitar 89,5% ulangan. Tekan “Atur sendiri” untuk mencoba.']
 ],()=>[pick('q','Yang dikunci',['data y','λ'],0)+pick('s','Selang yang dinilai',['Garwood','kredibel'],0)+range('y','Jumlah salah ketik y',0,54,6,' di 10 halaman')+pick('l','λ sebenarnya',LAMD.map(v=>number(v,3)),2),({q,s,y,l})=>{
   const nama=s?'selang kredibel':'selang Garwood'
   if(q===0){
@@ -568,7 +569,7 @@ define('bidangLab','9.5',0,'potong-tabel','Satu tabel, dua potongan','Pilih arah
 
 const T4=tKanan(4,.025),KF=T4*T4/4
 define('fiellerLab','9.5',0,'geser-penyebut','Perubahan 2 derajat dan 3 dus','Geser kedua rata-rata. Sumbu rasionya dimampatkan supaya ujung tak hingga ikut terlihat.',[
-  [{x:2,y:3},'Penyebut yang jelas','Kurvanya turun ke 0 di rasio 1,5. Calon di garis batas atau di bawahnya membentuk satu selang. Sumbunya dimampatkan, jadi jarak di gambar tidak sebanding dengan selisih rasio.','Suhu berubah 1,4 saja'],
+  [{x:2,y:3},'Penyebut yang jelas','Tinggi kurva adalah |t|, nilai mutlak statistik t untuk setiap calon rasio θ. Untuk θ = 1,5, selisih ȳ − θx̄ = 3 − 1,5 × 2 = 0, jadi |t| juga 0. Calon bertahan kalau |t| paling besar sekitar 2,776, batas t dengan 4 derajat bebas. Bukti tadi menguadratkan kedua sisi syarat itu, lalu memindahkan sukunya. Gambar ini memakai |t| sendiri, tanpa kuadrat. Calon yang bertahan membentuk satu selang.','Suhu berubah 1,4 saja'],
   [{x:1.4,y:3},'Hampir tak terbatas','Selangnya masih punya dua ujung, tetapi ujung kanannya sekitar 255 dus per derajat.','Suhu berubah 0,1 saja'],
   [{x:.1,y:3},'Dua sinar','Sekarang rasio yang sangat besar, positif maupun negatif, tidak tersingkir. Yang tersingkir tepat calon di antara kedua ujung.','Penjualan berubah 0,2'],
   [{x:.1,y:.2},'Seluruh garis','Seluruh kurva ada di bawah garis batas. Tidak ada rasio yang tersingkir. Tekan “Atur sendiri” untuk mencoba.']
@@ -578,7 +579,7 @@ define('fiellerLab','9.5',0,'geser-penyebut','Perubahan 2 derajat dan 3 dus','Ge
   const isi=[0,3,6,9].map(v=>garis(40,Y(v),300,Y(v),'stroke="var(--line)"')+teks(34,Y(v)+4.5,v,kanan+' font-size="13"')).join('')+teks(4,14,'|t|: jarak dari 0, dalam galat baku','font-size="13"')+garis(44,Y(T4),296,Y(T4),'stroke="var(--contrast)" stroke-width="2" stroke-dasharray="7 4"')+`<path d="M${garisW.map(w=>(170+126*w).toFixed(1)+' '+Y(W(w)).toFixed(1)).join('L')}" fill="none" stroke="var(--accent)" stroke-width="2.6"/>`+garis(44,Y(0),296,Y(0),'stroke="var(--ink)"')+ticks.map(([v,t])=>garis(peta(v),Y(0),peta(v),Y(0)+5,'stroke="var(--ink)"')+teks(peta(v),Y(0)+20,t,tengah+' font-size="12"')).join('')+teks(44,Y(0)+20,'−∞',tengah+' font-size="13"')+teks(296,Y(0)+20,'∞',tengah+' font-size="13"')+teks(170,Y(0)+38,'calon rasio θ, dus per derajat',tengah+' font-size="13" class="q"')
   const z=252,o='stroke="var(--accent)" stroke-width="8"',pk=panahKiri(40,z,'var(--accent)'),pn=panahKanan(300,z,'var(--accent)'),him=garis(44,z,296,z,'stroke="var(--line)"')+(jenis===0?garis(peta(r[0]),z,peta(r[1]),z,o)+r.map(v=>titik(peta(v),z,true,'var(--ink)',4)).join(''):jenis===1?garis(48,z,peta(r[0]),z,o)+garis(peta(r[1]),z,292,z,o)+pk+pn+r.map(v=>titik(peta(v),z,true,'var(--ink)',4)).join(''):garis(48,z,292,z,o)+pk+pn)
   const f=v=>number(v,Math.abs(v)>=100?1:3)
-  return [hint('Kurva: |t| untuk setiap calon rasio. Garis putus-putus: batas ≈ 2,776. Garis tebal: calon yang tidak tersingkir, di garis batas atau di bawahnya. Sumbu mendatarnya dimampatkan.')+svg(312,266,isi+him,jenis===0?`Selang ${f(r[0])} sampai ${f(r[1])}.`:jenis===1?`Dua sinar, sampai ${f(r[0])} dan mulai dari ${f(r[1])}.`:'Seluruh garis bilangan.')
+  return [hint('Kurva: |t| untuk setiap calon rasio. Garis putus-putus: batas ≈ 2,776. Garis tebal: calon yang tidak tersingkir, di garis batas atau di bawahnya. Sumbu mendatarnya dimampatkan, jadi jarak di gambar tidak sebanding dengan selisih rasio.')+svg(312,266,isi+him,jenis===0?`Selang ${f(r[0])} sampai ${f(r[1])}.`:jenis===1?`Dua sinar, sampai ${f(r[0])} dan mulai dari ${f(r[1])}.`:'Seluruh garis bilangan.')
     +metrics(['Taksiran ȳ / x̄',a===0?'tidak ada':bulatkan(nol(b/a),3),a===0?'penyebutnya 0':'dus per derajat'],['Bentuk',['selang terbatas','dua sinar','seluruh garis'][jenis],`A ${A>0?'positif':'negatif'}`],['Himpunan 95%',jenis===0?`≈ ${f(r[0])} sampai ${f(r[1])}`:jenis===1?`≤ ${f(r[0])} atau ≥ ${f(r[1])}`:'semua θ',jenis===2?'tidak ada ujung':'kedua ujung ikut, dibulatkan']),
     jenis===0?'Uji dua sisi 5% menolak “rata-rata perubahan suhu nol”. Karena itu himpunannya terbatas.':`Uji dua sisi 5% belum menolak “rata-rata perubahan suhu nol”, jadi rasio yang sangat besar tidak tersingkir. ${jenis===2?'Di sini tidak ada calon rasio yang tersingkir, karena seluruh kurva ada di bawah garis batas.':`Yang tersingkir tepat calon di antara kedua ujung. Rasio 0 ${C>0?'termasuk yang tersingkir':'tidak tersingkir'}.`}`]
 }])

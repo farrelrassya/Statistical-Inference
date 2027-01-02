@@ -76,7 +76,7 @@ const hukum=[
   {n:'De Morgan untuk ∩',k:'(A ∩ B)ᶜ',r:'Aᶜ ∪ Bᶜ',t:2,f:(a,b)=>[['A ∩ B',a&&b],['(A ∩ B)ᶜ',!(a&&b)],['Aᶜ',!a],['Bᶜ',!b],['Aᶜ ∪ Bᶜ',!a||!b]]}
 ]
 define('hukum','1.1',0,'ikuti-x','Hukum himpunan','Tentukan letak x dan bandingkan dua ruas.',[
-  [{h:0,a:1,b:1,c:0},'x ada di A dan B','Baca tabel dari atas. Baris tebal adalah jawaban ruas kiri dan ruas kanan.','Pindahkan x ke C saja'],
+  [{h:0,a:1,b:1,c:0},'x ada di A dan B','Untuk satu titik x ada tiga pertanyaan: di A atau tidak, di B atau tidak, di C atau tidak. Di sini jawabannya ya, ya, tidak. Baca tabel dari atas. Baris tebal adalah jawaban ruas kiri dan ruas kanan.','Pindahkan x ke C saja'],
   [{h:0,a:0,b:0,c:1},'Sekarang x hanya di C','x ada di B ∪ C, tetapi bukan di A. Kedua ruas sama-sama menolak.','Lihat hukum yang kedua'],
   [{h:1,a:1,b:0,c:0},'x hanya di A','Untuk A ∪ (B ∩ C), berada di A saja sudah cukup. Ruas kanan juga menerima.','Coba De Morgan'],
   [{h:2,a:0,b:0,c:0},'x di luar A dan B','Tidak masuk gabungan berarti tidak di A dan tidak di B.','Ganti ke irisan'],
@@ -105,7 +105,7 @@ define('hukum','1.1',0,'ikuti-x','Hukum himpunan','Tentukan letak x dan bandingk
       `Titik besar menandai ${H.k}. x berada ${['A','B','C'].slice(0,H.t).map((s,i)=>([a,b,c][i]?'di ':'di luar ')+s).join(', ')}.`)
     const ya=v=>v?'✓ ya':'– tidak'
     const tab=`<div class="tab"><table><thead><tr><th scope="col">Apakah x ada di</th><th scope="col">Jawaban</th></tr></thead><tbody>${nilai.map(([t,v],i)=>`<tr class="${i===1||i===4?'marked':''}"><th scope="row">${i===1?'Kiri · ':i===4?'Kanan · ':''}${t}</th><td>${ya(v)}</td></tr>`).join('')}</tbody></table></div>`
-    return [g+hint('Titik besar: bagian yang termasuk '+H.k)+tab,`Ruas kiri dan kanan sama-sama menjawab “${nilai[1][1]?'ya':'tidak'}”. ${H.t===2?'C tidak dipakai di hukum ini. ':''}Dari ${n} kemungkinan letak x, ${cocok} sepakat.`]
+    return [g+hint('Titik besar: bagian yang termasuk '+H.k)+tab,`Ruas kiri dan kanan sama-sama menjawab “${nilai[1][1]?'ya':'tidak'}”. ${H.t===2?'C tidak dipakai di hukum ini, jadi tinggal dua pertanyaan: x di A atau tidak, dan di B atau tidak. Ada 2 × 2 = 4':'Pertanyaannya tiga: x di A atau tidak, di B atau tidak, dan di C atau tidak. Ada 2 × 2 × 2 = 8'} pola jawaban. ${cocok===n?'Kedua ruas sepakat di semua pola itu.':`Kedua ruas sepakat di ${cocok} pola.`}`]
   }]
 })
 
@@ -116,9 +116,9 @@ define('takhingga','1.1',0,'selang-melebar','Selang yang melebar','Geser n dan x
   [{n:4,x:3},'Titik 0,03 masih di luar','Empat himpunan belum cukup. Kita perlu i yang membuat 1/i ≤ 0,03.','Pakai 34 himpunan'],
   [{n:34,x:3},'Akhirnya masuk juga','Setiap x di antara 0 dan 1, sekecil apa pun, punya i yang cukup besar. Titik 0 tidak pernah masuk. Tekan “Atur sendiri” untuk mencari i bagi titik lain.']
 ],()=>[range('n','Jumlah himpunan n',1,100,1)+range('x','Letak x, dalam perseratus',1,100,30),({n,x})=>{
-  const X=skala(0,1,22,292),pertama=Math.ceil(100/x-1e-9),v=number(x/100,2)
+  const X=skala(0,1,50,292),pertama=Math.ceil(100/x-1e-9),v=number(x/100,2)
   let pakai=seq(Math.min(n,7),i=>i+1);if(n>7)pakai=[1,2,3,4,...(pertama>4&&pertama<n?[pertama]:[]),n]
-  const baris=pakai.map((i,k)=>{const y=18+19*k,ada=1/i<=x/100+1e-12;return garis(X(1/i),y,X(1),y,`stroke="${ada?'var(--accent)':'var(--muted)'}" stroke-width="5"`)+titik(X(1/i),y,true,ada?'var(--accent)':'var(--muted)',4)+titik(X(1),y,true,ada?'var(--accent)':'var(--muted)',4)+teks(Math.max(0,X(1/i)-10),y+5,'A'+String(i).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]),`text-anchor="${X(1/i)<44?'start':'end'}" font-size="13" ${X(1/i)<44?'dy="-9"':''}`)}).join('')
+  const baris=pakai.map((i,k)=>{const y=18+19*k,ada=1/i<=x/100+1e-12;return garis(38,y,X(1/i)-7,y,'stroke="var(--edge)" stroke-dasharray="1 4"')+garis(X(1/i),y,X(1),y,`stroke="${ada?'var(--accent)':'var(--muted)'}" stroke-width="5"`)+titik(X(1/i),y,true,ada?'var(--accent)':'var(--muted)',4)+titik(X(1),y,true,ada?'var(--accent)':'var(--muted)',4)+teks(34,y+5,'A'+String(i).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]),'text-anchor="end" font-size="13"')}).join('')
   const dasar=160,masuk=n>=pertama
   const g=svg(310,212,baris+garis(X(x/100),6,X(x/100),dasar+24,'stroke="var(--contrast)" stroke-width="2" stroke-dasharray="4 3"')+garis(X(0),dasar+24,X(1),dasar+24,'stroke="var(--ink)"')+
     kotak(X(1/n),dasar,X(1)-X(1/n),9,'fill="var(--ochre)"')+titik(X(1/n),dasar+4.5,true,'var(--contrast)')+titik(X(1),dasar+4.5,true,'var(--contrast)')+
@@ -139,20 +139,22 @@ define('partisi','1.1',0,'potong-garis','Partisi garis bilangan','Geser titik x.
 }])
 // §1.2 Dasar teori peluang
 define('panah','1.2',0,'papan','Papan panah','Pilih skor dan lempar panah.',[
-  [{i:1},'Pita terluar','Kelima pita sama lebarnya, tetapi pita terluar mengelilingi semuanya. Luasnya 9 dari 25 bagian papan.','Lihat pusat papan'],
-  [{i:5},'Lingkaran tengah','Lebarnya sama dengan pita lain, tetapi luasnya hanya 1 dari 25 bagian. Itu sebabnya skor 5 jarang.','Lihat skor 3'],
+  [{i:1},'Pita terluar','Kelima pita sama lebarnya, tetapi luasnya tidak. Jari-jari luar pita ini 5 dan jari-jari dalamnya 4, dihitung dalam lebar satu pita. Luas lingkaran sebanding dengan kuadrat jari-jari, jadi bagiannya (25 − 16)/25 = 9/25.','Lihat pusat papan'],
+  [{i:5},'Lingkaran tengah','Jari-jarinya 1, sedangkan jari-jari papan 5. Bagian luasnya 1²/5² = 1/25. Itu sebabnya skor 5 jarang.','Lihat skor 3'],
   [{i:3},'Pita tengah','Skor 3 mendapat 5 dari 25. Jumlah kelima luasnya 9 + 7 + 5 + 3 + 1 = 25. Tekan “Atur sendiri” untuk melempar panah acak.']
 ],()=>{
   const acak=undian(2002);let lemparan=[]
   return [range('i','Skor',1,5,1)+button('lempar','Lempar 100 panah')+button('hapus','Cabut semua panah',''),({i},act)=>{
     if(act==='lempar')lemparan=lemparan.concat(seq(100,()=>{const r=Math.sqrt(acak()),t=2*Math.PI*acak();return [r*Math.cos(t),r*Math.sin(t),5-Math.min(4,Math.floor(r*5))]})).slice(-2000)
     if(act==='hapus')lemparan=[]
-    const c=130,R=122,luas=11-2*i,n=lemparan.length,k=lemparan.filter(p=>p[2]===i).length
+    const c=130,R=122,luar=6-i,dalam=5-i,luas=11-2*i,n=lemparan.length,k=lemparan.filter(p=>p[2]===i).length
+    const jari=(r,s)=>{const x=c+s*R*r/5,t=r>1?c+s*(R*r/5-13):x+s*12;return garis(c,c,x,c,'stroke="var(--contrast)" stroke-width="2.5"')+`<circle cx="${t}" cy="${c-12}" r="9" fill="#fff" stroke="var(--contrast)"/>`+teks(t,c-7,r,tengah+' font-size="14" class="k" font-weight="650"')}
     const g=svg(260,260,[1,2,3,4,5].map(s=>`<circle cx="${c}" cy="${c}" r="${R*(6-s)/5}" fill="${s===i?'var(--gold)':s%2?'#fff':'var(--tint)'}" stroke="var(--deep)" stroke-width="1.5"/>`).join('')+
       lemparan.slice(-400).map(([x,y])=>`<circle cx="${(c+R*x).toFixed(1)}" cy="${(c+R*y).toFixed(1)}" r="2" fill="var(--accent)"/>`).join('')+
-      [1,2,3,4,5].map(s=>`<circle cx="${c}" cy="${c-R*(5.5-s)/5*(s===5?0:1)}" r="10" fill="#fff" stroke="var(--edge)"/>`+teks(c,c-R*(5.5-s)/5*(s===5?0:1)+5,s,tengah+' font-size="14" font-weight="650"')).join(''),`Papan dengan lima pita. Skor ${i} disorot dan menempati ${luas} dari 25 bagian luas.`)
-    return [g+(n>400?hint('Hitungan memakai paling banyak 2.000 lemparan terbaru. Gambar menunjukkan 400 panah terbaru.'):'')+metrics(['Peluang skor '+i,luas+'/25'],[n?'Hasil '+number(n)+' lemparan':'Dalam persen',n?pct(k/n,1):pct(luas/25)]),
-      n?`Prediksi dari luas ${pct(luas/25)}. Dalam ${number(n)} lemparan acak, ${number(k)} mendapat skor ${i}, yaitu ${pct(k/n,1)}. Hasil lemparan berubah-ubah, prediksinya tetap.`:`Luas pita skor ${i} adalah ${(6-i)**2} − ${(5-i)**2} = ${luas} satuan, dari 25 satuan seluruh papan.`]
+      jari(luar,1)+(dalam?jari(dalam,-1):'')+
+      [1,2,3,4,5].map(s=>`<circle cx="${c}" cy="${c-R*(5.5-s)/5*(s===5?0:1)}" r="10" fill="#fff" stroke="var(--edge)"/>`+teks(c,c-R*(5.5-s)/5*(s===5?0:1)+5,s,tengah+' font-size="14" font-weight="650"')).join(''),`Papan dengan lima pita. Skor ${i} disorot. Jari-jari luarnya ${luar}${dalam?` dan jari-jari dalamnya ${dalam}`:''}, dalam lebar satu pita. Pita ini menempati ${luas} dari 25 bagian luas.`)
+    return [hint(`Ruas ke kanan: jari-jari luar, ${luar}. ${dalam?`Ruas ke kiri: jari-jari dalam, ${dalam}.`:'Pusat papan tidak punya jari-jari dalam.'} Satuannya lebar satu pita.`)+g+(n>400?hint('Hitungan memakai paling banyak 2.000 lemparan terbaru. Gambar menunjukkan 400 panah terbaru.'):'')+metrics(['Peluang skor '+i,luas+'/25'],[n?'Hasil '+number(n)+' lemparan':'Dalam persen',n?pct(k/n,1):pct(luas/25)]),
+      n?`Prediksi dari luas ${pct(luas/25)}. Dalam ${number(n)} lemparan acak, ${number(k)} mendapat skor ${i}, yaitu ${pct(k/n,1)}. Hasil lemparan berubah-ubah, prediksinya tetap.`:`Luas lingkaran adalah π × jari-jari². Luas pita dibagi luas papan: ${dalam?`(π × ${luar}² − π × ${dalam}²)`:`(π × ${luar}²)`}/(π × 5²). π ada di pembilang dan penyebut, jadi tercoret. Sisanya ${dalam?`(${luar**2} − ${dalam**2})`:luar**2}/25${dalam?` = ${luas}/25`:''}.`]
   }]
 })
 
@@ -192,8 +194,8 @@ define('gabung','1.2',0,'hujan-macet','Hujan atau macet','Atur tiga jumlah hari.
 define('boole','1.2',0,'kupon','Tiga hadiah, dua puluh kupon','Geser kupon yang ditandai.',[
   [{k:1,s:5,t:9},'Hadiah pertama','Hadiah pertama menandai kupon 1 sampai 8. Belum ada yang terhitung dua kali.','Tambah hadiah kedua'],
   [{k:2,s:5,t:9},'Kupon 5 sampai 8 dobel','Hadiah kedua menandai kupon 5 sampai 12. Empat kupon sudah punya tanda, jadi hanya 4 kupon yang baru.','Tambah hadiah ketiga'],
-  [{k:3,s:5,t:9},'Jumlah tanda melebihi 20','Ada 24 tanda, padahal kuponnya 20. Batas Boole menjadi 1,2. Itu benar, tetapi tidak berguna.','Pisahkan hadiahnya'],
-  [{k:2,s:9,t:13},'Tanpa tumpang tindih','Kalau tidak ada kupon yang sama, jumlah tanda sama dengan jumlah kupon. Tekan “Atur sendiri” untuk menggeser hadiah kedua dan ketiga.']
+  [{k:3,s:5,t:9},'Jumlah tanda melebihi 20','Ada 24 tanda, padahal kuponnya 20. Batas Boole menjadi 1,2. Itu benar, tetapi tidak berguna. Tiga hadiah ini tidak bisa dipisah, karena perlu 3 × 8 = 24 kupon berbeda.','Coba dua hadiah tanpa tumpang tindih'],
+  [{k:2,s:9,t:13},'Dua hadiah tanpa tumpang tindih','Hadiah ketiga dilepas, dan hadiah kedua pindah ke kupon 9 sampai 16. Tandanya turun dari 24 ke 16. Kupon yang mendapat hadiah tetap 16, yaitu nomor 1 sampai 16. Yang hilang hanya 8 tanda dobel. Tekan “Atur sendiri” untuk mengubah banyaknya hadiah dan menggesernya.']
 ],()=>[range('k','Jumlah hadiah',1,3,1)+range('s','Hadiah 2 mulai dari kupon',1,13,5)+range('t','Hadiah 3 mulai dari kupon',1,13,9),({k,s,t})=>{
   const mulai=[1,s,t].slice(0,k),pernah=new Set(),baru=[],W=14.6
   const baris=mulai.map((m,i)=>{let b=0;const g=seq(8,j=>{const n=m+j,dobel=pernah.has(n);if(!dobel)b++;return [n,dobel]});g.forEach(([n])=>pernah.add(n));baru.push(b)
@@ -314,7 +316,8 @@ define('morse','1.3',0,'morse','Titik dan garis','Atur gangguan.',[
   [{e:1,t:0},'Kamu menerima titik','Dari 24 titik yang dikirim, 21 sampai dengan benar. Dari 32 garis, 4 berubah menjadi titik. Jadi ada 25 titik yang diterima.','Hilangkan gangguannya'],
   [{e:0,t:0},'Saluran bersih','Tidak ada simbol yang berubah. Semua titik yang diterima memang titik.','Buat gangguannya parah'],
   [{e:4,t:0},'Separuh simbol terbalik','Simbol yang diterima tidak lagi memberi petunjuk. Peluangnya kembali ke 3/7, bagian titik di antara semua simbol.','Kembali ke gangguan 1/8'],
-  [{e:1,t:1},'Kalau yang diterima garis','Dari 31 garis yang diterima, 28 memang garis. Tekan “Atur sendiri” untuk mencoba gangguan lain.']
+  [{e:1,t:0},'Gangguan 1/8 lagi, masih titik','Hasilnya kembali ke 21/25, sama seperti contoh pertama. Sesudah ini gangguannya tetap. Yang diganti hanya simbol yang diterima.','Sekarang terima garis'],
+  [{e:1,t:1},'Kalau yang diterima garis','Gangguannya tetap 1/8. Dari 31 garis yang diterima, 28 memang garis. Tekan “Atur sendiri” untuk mencoba gangguan lain.']
 ],()=>[range('e','Peluang terbalik, dalam perdelapan',0,8,1)+pick('t','Simbol yang diterima',['Titik','Garis'],0),({e,t})=>{
   const tt=24-3*e,tg=3*e,gt=4*e,gg=32-4*e,benar=t?gg:tt,salah=t?tg:gt,n=benar+salah,nama=['titik','garis'][t],lain=['garis','titik'][t]
   const sel=(v,on,ok)=>`<td class="${on?'emph':''}">${v}${on?(ok?' ✓':' ×'):''}</td>`
@@ -325,14 +328,14 @@ define('morse','1.3',0,'morse','Titik dan garis','Atur gangguan.',[
 }])
 
 define('kotakbebas','1.3',0,'persegi-bebas','Persegi peluang','Atur tiga peluang.',[
-  [{a:30,x:40,y:40},'B sama seringnya di dalam dan di luar A','Di kolom A, B mengisi 40%. Di luar A, B juga 40%. Mengetahui A tidak mengubah peluang B.','Bedakan isi kolomnya'],
-  [{a:30,x:70,y:40},'B lebih sering muncul di kolom A','Di dalam A, B sekarang 70%. Di luar A tetap 40%. Tingginya berbeda, jadi A dan B tidak bebas. Ini belum berarti A menyebabkan B.','Samakan lagi, lalu lihat bukan-B'],
-  [{a:30,x:40,y:40},'Komplemennya juga bebas','Bagian putih mengisi 60% di kedua kolom. Jadi A dan “bukan B” juga bebas. Tekan “Atur sendiri” untuk mengatur persegimu.']
+  [{a:30,x:40,y:40},'B sama seringnya di dalam dan di luar A','A berarti pelanggan memesan teh, 30%. B berarti dia membayar tunai. Di kolom A, B mengisi 40%. Di luar A, B juga 40%. Yang memesan teh dan membayar tunai 30% × 40% = 12%.','Bedakan isi kolomnya'],
+  [{a:30,x:70,y:40},'B lebih sering muncul di kolom A','Di dalam A, B sekarang 70%. Di luar A tetap 40%. Tingginya berbeda, jadi A dan B tidak bebas. Ini belum berarti A menyebabkan B.','Samakan lagi, lalu lihat nontunai'],
+  [{a:30,x:40,y:40},'Komplemennya juga bebas','Bagian putih adalah yang membayar nontunai, 60% di kedua kolom. Yang memesan teh dan membayar nontunai 30% × 60% = 18%. Jadi A dan “bukan B” juga bebas. Tekan “Atur sendiri” untuk mengatur persegimu.']
 ],()=>[range('a','P(A)',0,100,30,'%',5)+range('x','Tinggi B di kolom A',0,100,40,'%',5)+range('y','Tinggi B di kolom bukan A',0,100,40,'%',5),({a,x,y})=>{
   const ab=a*x/1e4,cb=(100-a)*y/1e4,b=ab+cb,hasil=a/100*b,bebas=Math.abs(ab-hasil)<1e-9,X=40,S=200,w=S*a/100
   const g=svg(300,246,kotak(X,16,S,S,'fill="#fff" stroke="var(--deep)" stroke-width="1.5"')+kotak(X,16+S*(1-x/100),w,S*x/100,'fill="var(--accent)"')+kotak(X+w,16+S*(1-y/100),S-w,S*y/100,'fill="var(--gold)"')+garis(X+w,10,X+w,222,'stroke="var(--deep)" stroke-width="2"')+
     (a>=15?teks(X+w/2,234,'A '+a+'%',tengah+' font-size="14"'):'')+(a<=75?teks(X+w+(S-w)/2,234,'bukan A '+(100-a)+'%',tengah+' font-size="14"'):'')+(a>=15&&x>=12?teks(X+w/2,16+S*(1-x/200)+5,'B',tengah+' font-size="15" class="w" font-weight="650"'):'')+(a<=85&&y>=12?teks(X+w+(S-w)/2,16+S*(1-y/200)+5,'B',tengah+' font-size="15" font-weight="650"'):''),`Persegi peluang. A selebar ${a} persen. ${a?`B mengisi ${x} persen kolom A.`:'Kolom A tidak ada, jadi P(B|A) tidak terdefinisi.'} ${a<100?`B mengisi ${y} persen kolom bukan A.`:'Kolom bukan A tidak ada, jadi P(B|bukan A) tidak terdefinisi.'}`)
-  return [g+metrics(['P(A ∩ B)',pct(ab)],['P(A) × P(B)',pct(hasil)]),`P(B) seluruhnya ${pct(b)}. ${bebas?a===0||a===100?`A berpeluang ${a}%, jadi A bebas dari kejadian apa pun. Kolom ${a?'bukan A':'A'} lebarnya 0. Pengatur tingginya diabaikan, dan P(B|${a?'bukan A':'A'}) tidak terdefinisi.`:'Irisannya sama dengan hasil kali. A dan B bebas, begitu juga A dan bukan B: '+pct(a/100*(1-b))+'.':'Irisannya berbeda dari hasil kali, jadi A dan B tidak bebas.'}`]
+  return [hint('A: memesan teh · B: membayar tunai · Putih: membayar nontunai')+g+metrics(['P(A ∩ B)',pct(ab),'teh dan tunai'],['P(A) × P(B)',pct(hasil)]),`P(B) seluruhnya ${pct(b)}. ${bebas?a===0||a===100?`A berpeluang ${a}%, jadi A bebas dari kejadian apa pun. Kolom ${a?'bukan A':'A'} lebarnya 0. Pengatur tingginya diabaikan, dan P(B|${a?'bukan A':'A'}) tidak terdefinisi.`:`Irisannya sama dengan hasil kali, jadi A dan B bebas. Memesan teh dan membayar nontunai juga dua kejadian yang saling bebas. Peluang keduanya terjadi ${a}% × ${100-x}% = ${pct(a/100*(1-b))}.`:`Tinggi B berbeda, ${x}% di kolom A dan ${y}% di luar A. Irisannya berbeda dari hasil kali, jadi A dan B tidak bebas.`}`]
 }])
 
 define('demere','1.3',0,'de-mere','Paling sedikit satu angka 6','Atur jumlah lemparan.',[
@@ -400,13 +403,13 @@ define('survei','1.4',0,'survei','Dari deretan jawaban ke jumlah','Atur jumlah o
 }])
 
 define('jumlahdadu','1.4',0,'jumlah-dadu','Jumlah dua dadu','Pilih jumlah.',[
-  [{x:7},'Jumlah 7','Enam kotak menghasilkan 7. Jadi peluang X = 7 adalah 6/36.','Pilih jumlah 2'],
-  [{x:2},'Jumlah 2','Hanya (1, 1) yang menghasilkan 2. Prapetanya berisi satu hasil.','Pilih angka yang tidak mungkin'],
-  [{x:13},'Jumlah 13','Tidak ada kotak yang menyala. Prapetanya kosong, jadi peluangnya 0. Tekan “Atur sendiri” untuk memilih jumlah lain.']
+  [{x:7},'Jumlah 7','Cari semua pasangan dadu yang jumlahnya 7. Ada enam. Kumpulan pasangan itu disebut prapeta dari 7. Jadi peluang X = 7 adalah 6/36.','Pilih jumlah 2'],
+  [{x:2},'Jumlah 2','Hanya pasangan (1, 1) yang jumlahnya 2. Jadi prapeta dari 2 berisi satu pasangan.','Pilih angka yang tidak mungkin'],
+  [{x:13},'Jumlah 13','Tidak ada pasangan yang jumlahnya 13. Jadi prapeta dari 13 kosong, dan peluangnya 0. Tekan “Atur sendiri” untuk memilih jumlah lain.']
 ],()=>[range('x','Jumlah kedua dadu x',1,13,7),({x})=>{
   const c=seq(36,i=>[1+Math.floor(i/6),1+i%6]).filter(([a,b])=>a+b===x)
   return [hint('Baris: dadu 1 · Kolom: dadu 2 · Isi: jumlahnya')+`<div class="petak" role="img" aria-label="${c.length} dari 36 hasil berjumlah ${x}" style="grid-template-columns:repeat(7,1fr)"><span class="kepala"></span>${seq(6,j=>`<span class="kepala">${j+1}</span>`).join('')}${seq(6,a=>`<span class="kepala">${a+1}</span>`+seq(6,b=>`<span class="${a+b+2===x?'emas':''}">${a+b+2===x?'✓ ':''}${a+b+2}</span>`).join('')).join('')}</div>`+metrics(['Hasil yang cocok',c.length],[`P(X = ${x})`,c.length?pecahan(c.length,36):'0']),
-    c.length?`Prapeta dari ${x}: ${c.map(([a,b])=>`(${a}, ${b})`).join(', ')}. Peluangnya ${c.length}/36.`:`Tidak ada hasil dengan jumlah ${x}. Nilai X hanya dari 2 sampai 12.`]
+    c.length?`${c.length>1?'Semua pasangan':'Satu-satunya pasangan'} yang jumlahnya ${x}: ${c.map(([a,b])=>`(${a}, ${b})`).join(', ')}. ${c.length>1?'Kumpulan':'Himpunan'} ini disebut prapeta dari ${x}. Peluangnya ${c.length}/36.`:`Tidak ada pasangan yang jumlahnya ${x}, jadi prapeta dari ${x} adalah himpunan kosong. Nilai X hanya dari 2 sampai 12.`]
 }])
 
 define('petakan','1.4',0,'delapan-hasil','Tiga aturan untuk delapan hasil','Pilih aturan dan nilai.',[
@@ -468,14 +471,14 @@ define('geometrik','1.5',0,'sampai-kepala','Lemparan sampai kepala pertama','Atu
 }])
 
 define('macet','1.5',0,'alat-macet','Alat yang macet di nol','Atur peluang macet.',[
-  [{e:20,y:-0.1},'Sedikit di kiri nol','Di y = −0,1, F = 0,38. Yang terkumpul baru pembacaan negatif dari alat yang bekerja.','Pindah ke 0'],
-  [{e:20,y:0},'Di titik nol','Limit dari kiri adalah 0,4. Tepat di nol, semua pembacaan macet ikut, jadi F(0) = 0,6. Lompatannya 0,2.','Perbesar peluang macet'],
-  [{e:60,y:0},'Alat lebih sering macet','Lompatannya menjadi 0,6, dan bagian halusnya makin landai. Tekan “Atur sendiri” untuk mencoba nilai lain.']
+  [{e:20,y:-0.1},'Sedikit di kiri nol','Alat bekerja di 80% pembacaan, dan separuhnya negatif: 80% × ½ = 0,40. Di y = −0,1 baru terkumpul sekitar 0,38. Dari −0,1 sampai tepat sebelum nol, bertambah sekitar 0,02 lagi, jadi 0,40.','Pindah ke 0'],
+  [{e:20,y:0},'Di titik nol','Sesaat sebelum nol, F sudah mendekati 0,40. Tepat di nol, 20% pembacaan macet ikut, jadi F(0) = 0,60. Lompatannya dihitung dari 0,40, bukan dari 0,38: 0,60 − 0,40 = 0,20.','Perbesar peluang macet'],
+  [{e:60,y:0},'Alat lebih sering macet','Alat bekerja hanya di 40% pembacaan, jadi limit dari kiri 40% × ½ = 0,20. Lompatannya menjadi 0,60, dan bagian halusnya makin landai. Tekan “Atur sendiri” untuk mencoba nilai lain.']
 ],()=>[range('e','Peluang macet ε',5,95,20,'%',5)+range('y','Batas y',-5,5,-0.1,'',.1),({e,y})=>{
   const a=e/100,v=Math.abs(y)<1e-9?0:y,F=t=>(1-a)*logistik(t)+(t>=0?a:0),f=F(v),X=skala(-5,5,40,300),Y=skala(0,1,168,16),kiri=(1-a)/2
   const jalur=(u,w)=>'M'+seq(41,i=>{const t=u+(w-u)*i/40;return X(t).toFixed(1)+' '+Y((1-a)*logistik(t)+(u>=0?a:0)).toFixed(1)}).join('L')
   const g=svg(312,206,sumbuF(X,Y,-5,5,[-4,-2,0,2,4],[[0,'0'],[.25,'0,25'],[.5,'0,5'],[.75,'0,75'],[1,'1']],'y')+`<path d="${jalur(-5,0)}" fill="none" stroke="var(--accent)" stroke-width="3"/><path d="${jalur(0,5)}" fill="none" stroke="var(--accent)" stroke-width="3"/>`+garis(X(0),Y(kiri)-5,X(0),Y(kiri+a)+5,'stroke="var(--muted)" stroke-dasharray="3 3"')+titik(X(0),Y(kiri),false)+titik(X(0),Y(kiri+a))+garis(X(v),Y(0),X(v),Y(f),'stroke="var(--contrast)" stroke-width="2"')+`<circle cx="${X(v)}" cy="${Y(f)}" r="6.5" fill="var(--gold)" stroke="var(--contrast)" stroke-width="2"/>`,`CDF campuran dengan lompatan ${number(a,2)} di nol. Di y = ${number(v,1)} nilainya ${number(f,4)}.`)
-  return [g+metrics(['F('+number(v,1)+')',number(f,4)],['P(Y = 0)',number(a,2)]),`Kalau y mendekati nol dari kiri, F mendekati ${number(kiri,3)}. Tepat di nol, F(0) = ${number(kiri+a,3)}. ${v<0?`Di y = ${number(v,1)}, pembacaan macet belum ikut.`:'Batas y sudah mencakup nol, jadi semua pembacaan macet ikut.'}`]
+  return [g+metrics(['F('+number(v,1)+')',number(f,4)],['P(Y = 0)',number(a,2)]),`Kalau y mendekati nol dari kiri, F mendekati ${100-e}% × ½ = ${number(kiri,3)}. Tepat di nol, F(0) = ${number(kiri+a,3)}, jadi lompatannya ${number(a,2)}. ${v<0?`Di y = ${number(v,1)}, F masih sekitar ${number(kiri-f,3)} di bawah limit itu, dan pembacaan macet belum ikut.`:'Batas y sudah mencakup nol, jadi semua pembacaan macet ikut.'}`]
 }])
 
 define('kembar','1.5',0,'kepala-ekor','Jumlah kepala dan jumlah ekor','Pilih hasil lemparan.',[
@@ -519,14 +522,14 @@ define('massa','1.6',0,'massa','Jumlah batang peluang','Atur p, a, dan b.',[
 }])
 
 define('luas','1.6',0,'luas','Luas di bawah kurva logistik','Atur kedua batas.',[
-  [{a:-1,b:1},'Meleset kurang dari 1 °C','Luas dari −1 sampai 1 sekitar 0,462117. Jadi hampir separuh pembacaan meleset kurang dari 1 °C.','Ambil sisi kanan saja'],
-  [{a:0,b:1},'Terlalu tinggi, kurang dari 1 °C','Karena kurvanya simetris, luasnya setengah dari tadi: sekitar 0,231059.','Geser selang yang sama lebar'],
+  [{a:-1,b:1},'Meleset kurang dari 1 °C, dua arah','Selisihnya bacaan dikurangi suhu sebenarnya. Dari −1 sampai 1, bacaan yang terlalu rendah dan yang terlalu tinggi sama-sama dihitung. Luasnya sekitar 0,462117, atau 46,2%.','Ambil yang terlalu tinggi'],
+  [{a:0,b:1},'Terlalu tinggi, kurang dari 1 °C','Sekarang hanya selisih positif, dari 0 sampai 1. Kurvanya simetris, jadi luasnya setengah dari tadi: sekitar 0,231059, atau 23,1%.','Geser selang yang sama lebar'],
   [{a:3,b:4},'Lebarnya sama, kurvanya lebih rendah','Selang dari 3 sampai 4 juga selebar 1 °C, tetapi peluangnya hanya sekitar 0,029.','Rapatkan kedua batas'],
   [{a:1,b:1},'Kedua batas di titik yang sama','Lebarnya nol, jadi luasnya nol. Tekan “Atur sendiri” untuk memilih batas lain.']
 ],()=>[range('a','Batas pertama, °C',-5,5,-1,'',.1)+range('b','Batas kedua, °C',-5,5,1,'',.1),({a,b})=>{
   const u=Math.min(a,b),v=Math.max(a,b),z=t=>Math.abs(t)<1e-9?0:t,P=logistik(v)-logistik(u),X=skala(-5,5,40,304),Y=skala(0,.26,140,10),n=t=>number(z(t),1)
-  const g=svg(312,184,[0,.1,.2].map(h=>garis(36,Y(h),304,Y(h),'stroke="var(--line)"')+teks(32,Y(h)+5,number(h,1),'text-anchor="end" font-size="13"')).join('')+(v>u?daerah(padatLogistik,X,Y,u,v):garis(X(u),Y(0),X(u),Y(padatLogistik(u)),'stroke="var(--contrast)" stroke-width="2"'))+`<path d="M${jalan(padatLogistik,X,Y,-5,5)}" fill="none" stroke="var(--accent)" stroke-width="3"/>`+sumbuX(X,Y,-5,5,[-4,-2,0,2,4],'Selisih termometer, °C'),`Kurva kepadatan logistik. Luas dari ${n(u)} sampai ${n(v)} adalah ${number(P,6)}.`)
-  return [hint('Sumbu tegak: kepadatan per °C')+g+metrics(['Peluang',number(P,6)],['Dalam persen',pct(P)]),`F(${n(v)}) − F(${n(u)}) ≈ ${number(logistik(v),6)} − ${number(logistik(u),6)}. ${v===u?'Selang tanpa lebar berpeluang 0.':a>b?'Batasnya ditukar supaya yang kecil ada di kiri.':'Kurva masih berlanjut di kiri −5 dan di kanan 5.'}`]
+  const g=svg(312,184,[0,.1,.2].map(h=>garis(36,Y(h),304,Y(h),'stroke="var(--line)"')+teks(32,Y(h)+5,number(h,1),'text-anchor="end" font-size="13"')).join('')+(v>u?daerah(padatLogistik,X,Y,u,v):garis(X(u),Y(0),X(u),Y(padatLogistik(u)),'stroke="var(--contrast)" stroke-width="2"'))+`<path d="M${jalan(padatLogistik,X,Y,-5,5)}" fill="none" stroke="var(--accent)" stroke-width="3"/>`+sumbuX(X,Y,-5,5,[-4,-2,0,2,4],'Bacaan dikurangi suhu sebenarnya, °C'),`Kurva kepadatan logistik untuk bacaan dikurangi suhu sebenarnya. Luas dari ${n(u)} sampai ${n(v)} adalah ${number(P,6)}.`)
+  return [hint('Sumbu tegak: kepadatan per °C')+g+metrics(['Peluang',number(P,6)],['Dalam persen',pct(P)]),`F(${n(v)}) − F(${n(u)}) ≈ ${number(logistik(v),6)} − ${number(logistik(u),6)}. ${v===u?'Selang tanpa lebar berpeluang 0.':z(u)>=0?'Selang ini ada di sisi bacaan yang terlalu tinggi.':z(v)<=0?'Selang ini ada di sisi bacaan yang terlalu rendah.':'Selang ini memuat bacaan yang terlalu rendah dan yang terlalu tinggi.'} ${v===u?'':a>b?'Batasnya ditukar supaya yang kecil ada di kiri.':'Kurva masih berlanjut di kiri −5 dan di kanan 5.'}`]
 }])
 
 define('normalkan','1.6',0,'normalkan','Luas yang dijadikan 1','Pilih kurva.',[
@@ -563,14 +566,14 @@ define('galat','1.8',0,'semua-ikut','Semua orang ikut semua klub','Atur jumlah k
   [{n:6},'Enam klub','Batas atasnya memburuk dari 6 menjadi 11, baru membaik di tahap 5. Arah batasnya tetap benar. Tekan “Atur sendiri” untuk mencoba jumlah lain.']
 ],()=>[range('n','Jumlah klub n',1,8,3),({n})=>{
   const s=seq(n,i=>tahap(n,i+1)),lo=Math.min(0,...s),hi=Math.max(...s,1),X=skala(.5,n+.5,40,304),Y=skala(lo,hi,160,24),w=Math.min(30,190/n)
-  const g=svg(312,210,s.map((v,i)=>{const atas=v>=0;return kotak(X(i+1)-w/2,Math.min(Y(v),Y(0)),w,Math.max(1.5,Math.abs(Y(v)-Y(0))),`fill="${i%2?'var(--sand)':'var(--plot)'}" stroke="${i%2?'var(--contrast)':'var(--accent)'}"`)+teks(X(i+1),atas?Y(v)-6:Y(v)+16,tanda(v),tengah+' font-size="13" font-weight="650"')+teks(X(i+1),200,i+1,tengah+' font-size="13"')}).join('')+garis(36,Y(0),306,Y(0),'stroke="var(--ink)"')+garis(36,Y(1),306,Y(1),'stroke="var(--contrast)" stroke-width="2" stroke-dasharray="6 4"')+teks(32,Y(0)+5,'0','text-anchor="end" font-size="13"')+(Math.abs(Y(1)-Y(0))>13?teks(32,Y(1)+5,'1','text-anchor="end" font-size="13" class="k"'):''),`Hasil tiap tahap untuk ${n} klub: ${s.join(', ')}. Jawaban yang benar 1.`)
+  const g=svg(312,210,s.map((v,i)=>{const atas=v>0;return kotak(X(i+1)-w/2,Math.min(Y(v),Y(0)),w,Math.max(1.5,Math.abs(Y(v)-Y(0))),`fill="${i%2?'var(--sand)':'var(--plot)'}" stroke="${i%2?'var(--contrast)':'var(--accent)'}"`)+teks(X(i+1),atas?Y(v)-6:Y(v)+16,tanda(v),tengah+' font-size="13" font-weight="650"')+teks(X(i+1),200,i+1,tengah+' font-size="13"')}).join('')+garis(36,Y(0),306,Y(0),'stroke="var(--ink)"')+garis(36,Y(1),306,Y(1),'stroke="var(--contrast)" stroke-width="2" stroke-dasharray="6 4"')+teks(32,Y(0)+5,'0','text-anchor="end" font-size="13"')+(Math.abs(Y(1)-Y(0))>13?teks(32,Y(1)+5,'1','text-anchor="end" font-size="13" class="k"'):''),`Hasil tiap tahap untuk ${n} klub: ${s.join(', ')}. Jawaban yang benar 1.`)
   const ganjil=s.filter((_,i)=>i%2===0)
   return [hint('Angka di bawah: tahap. Garis putus-putus: jawaban yang benar, 1.')+g+kunci([['Tahap ganjil, batas atas','var(--plot)'],['Tahap genap, batas bawah','var(--sand)']])+metrics([n===1?'P₁':'P₁ sampai P'+[...String(n)].map(d=>'₀₁₂₃₄₅₆₇₈₉'[d]).join(''),seq(n,i=>pilih(n,i+1)).join(', ')],['Batas atas terkecil dari tahap ganjil',Math.min(...ganjil)]),
     `Hasil tiap tahap: ${s.map(tanda).join(', ')}. ${ganjil.some((v,i)=>i&&v>ganjil[i-1])?'Ada batas atas yang lebih jauh daripada batas atas sebelumnya.':ganjil.some((v,i)=>i&&v===ganjil[i-1]&&v!==1)?'Ada batas atas yang tidak membaik.':'Batas atasnya tidak pernah memburuk.'}`]
 }])
 
 define('runtun','1.8',0,'runtun','Lima kepala berturut-turut','Atur jumlah lemparan.',[
-  [{n:20,m:1},'Tahap 1, batas atas','Jumlahkan peluang semua tempat runtun bisa mulai. Hasilnya 0,265625.','Kurangi dua runtun sekaligus'],
+  [{n:20,m:1},'Tahap 1, batas atas','Runtun mulai di lemparan pertama, atau sesudah ekor. Jadi HHHHHH hanya punya satu permulaan. Mulai di posisi 1 perlu 5 kepala, peluangnya 1/32. Mulai di satu dari 15 posisi berikutnya perlu ekor lalu 5 kepala, masing-masing 1/64. Jumlahnya 1/32 + 15/64 = 0,265625.','Kurangi dua runtun sekaligus'],
   [{n:20,m:2},'Tahap 2, batas bawah','Kurangi 0,015869. Hasilnya 0,249756, sudah sangat dekat.','Tambah tahap 3'],
   [{n:20,m:3},'Tahap 3, tepat','Dalam 20 lemparan paling banyak ada tiga runtun yang terpisah. Jadi hasilnya sudah tepat. Tekan “Atur sendiri” untuk mengubah jumlah lemparan.']
 ],()=>{
@@ -584,7 +587,7 @@ define('runtun','1.8',0,'runtun','Lima kepala berturut-turut','Atur jumlah lempa
     const P=[1,2,3].map(k=>Pk(n,k)),h=[P[0],P[0]-P[1],P[0]-P[1]+P[2]],e=tepat(n),hi=Math.max(...h,e)*1.18,X=skala(0,hi,0,196)
     const g=svg(312,150,[...h.map((v,i)=>['Tahap '+(i+1),v,i%2?'var(--sand)':'var(--plot)',i<m]),['Tepat',e,'var(--gold)',true]].map(([t,v,w,on],i)=>{const y=6+36*i;return teks(0,y+18,t,'font-size="14"'+(on?'':' class="q"'))+(on?kotak(62,y,Math.max(1,X(v)),26,`fill="${w}" stroke="var(--contrast)"`)+teks(68+X(v),y+18,number(v,4),'font-size="13" font-weight="650"'):teks(68,y+18,'belum dihitung','font-size="13" class="q"'))}).join(''),`Hasil tahap 1 sampai ${m} untuk ${n} lemparan dibandingkan dengan peluang tepat ${number(e,6)}.`)
     const l=d.match(/H{5,}/g)||[],s=d?`<div class="graph-note" style="overflow-wrap:anywhere;font-family:var(--mono)">${d.replace(/H{5,}/g,x=>'<b style="background:var(--sand);color:var(--contrast)">'+x+'</b>')}</div>`:''
-    return [g+s+metrics(['Hasil tahap '+m,number(h[m-1],6)],['Peluang tepat',number(e,6)]),`P₁ = ${number(P[0],6)}, P₂ = ${number(P[1],6)}, P₃ = ${number(P[2],6)}. ${Math.abs(h[m-1]-e)<1e-12?'Hasil tahap ini sudah tepat.':(m%2?'Tahap ganjil memberi batas atas.':'Tahap genap memberi batas bawah.')+(number(h[m-1],6)===number(e,6)?' Kedua angka terlihat sama karena pembulatan. Selisihnya kurang dari 0,000001, tetapi tidak nol.':'')}${d?l.length?` Di lemparan ini ada ${l.length} runtun lima kepala atau lebih.`:' Di lemparan ini tidak ada lima kepala berturut-turut.':''}`]
+    return [g+s+metrics(['Hasil tahap '+m,number(h[m-1],6)],['Peluang tepat',number(e,6)]),`P₁ = 1/32${n>5?` + ${n-5}/64`:''} = ${number(P[0],6)}. Posisi 1 perlu 5 kepala${n>5?`. ${n>6?`Tiap posisi dari 2 sampai ${n-4}`:'Posisi 2'} perlu ekor lalu 5 kepala`:''}. P₂ = ${number(P[1],6)}, P₃ = ${number(P[2],6)}. ${Math.abs(h[m-1]-e)<1e-12?'Hasil tahap ini sudah tepat.':(m%2?'Tahap ganjil memberi batas atas.':'Tahap genap memberi batas bawah.')+(number(h[m-1],6)===number(e,6)?' Kedua angka terlihat sama karena pembulatan. Selisihnya kurang dari 0,000001, tetapi tidak nol.':'')}${d?l.length?` Di lemparan ini ada ${l.length} runtun lima kepala atau lebih.`:' Di lemparan ini tidak ada lima kepala berturut-turut.':''}`]
   }]
 })
 init()

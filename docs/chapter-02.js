@@ -132,15 +132,15 @@ define('regang','2.1',0,'regang','Irisan yang sama besar','Pilih transformasi.',
 }])
 
 define('duacabang','2.1',0,'dua-cabang','Kuadrat dari normal','Geser y.',[
-  [{y:1},'Y paling besar 1','Y ≤ 1 terjadi kalau Z di antara −1 dan 1. Peluangnya sekitar 0,6827.','Perbesar y menjadi 4'],
-  [{y:4},'Y paling besar 4','Sekarang Z di antara −2 dan 2, dengan peluang sekitar 0,9545. Dua cabang, dari −2 dan dari 2, sama-sama menuju 4.','Kecilkan sampai 0'],
-  [{y:0},'Tepat di 0','Hanya Z = 0 yang memenuhi, jadi peluangnya 0. Tekan “Atur sendiri” untuk menggeser y sendiri.']
+  [{y:1},'Y paling besar 1','Y ≤ 1 terjadi kalau Z ada di mana saja dari −1 sampai 1. Seluruh selang itu dihitung, jadi peluangnya sekitar 0,6827. Kepadatan di y = 1 hanya melihat dua ujungnya, −1 dan 1: (0,242 + 0,242)/2 = 0,242.','Perbesar y menjadi 4'],
+  [{y:4},'Y paling besar 4','Selangnya menjadi −2 sampai 2, dengan peluang sekitar 0,9545. Untuk kepadatan di y = 4, dua cabangnya berangkat dari −2 dan 2, karena kuadrat keduanya 4.','Kecilkan sampai 0'],
+  [{y:0},'Tepat di 0','Hanya Z = 0 yang memenuhi, jadi peluangnya 0. Kedua cabang bertemu di sini, dan rumus kepadatannya akan membagi dengan nol. Jadi kepadatan di y = 0 tidak ditulis. Tekan “Atur sendiri” untuk menggeser y sendiri.']
 ],()=>[range('y','Nilai y',0,6,1,'',.1),({y})=>{
   const a=Math.sqrt(y),F=pusat(a),f=v=>v>0?gauss(Math.sqrt(v))/Math.sqrt(v):99,A=bidang(-3.5,3.5,.44,{tx:[-3,-2,-1,0,1,2,3],ty:[0,.2,.4],lab:'z',h:150}),C=bidang(0,6,1.2,{tx:[0,1,2,3,4,5,6],ty:[0,.5,1],lab:'y = z²',h:158})
-  const g=svg(312,150,A.latar+luasan(gauss,A.X,A.Y,-a,a)+A.sumbu+kurva(gauss,A.X,A.Y,-3.5,3.5),`Kurva normal standar. Luas dari ${number(-a,2)} sampai ${number(a,2)} adalah ${number(F,4)}.`)
+  const g=svg(312,150,A.latar+luasan(gauss,A.X,A.Y,-a,a)+A.sumbu+kurva(gauss,A.X,A.Y,-3.5,3.5)+(y>0?titik(A.X(-a),A.Y(gauss(a)))+titik(A.X(a),A.Y(gauss(a))):''),`Kurva normal standar. Luas dari ${number(-a,2)} sampai ${number(a,2)} adalah ${number(F,4)}.${y>0?' Dua titik menandai kedua ujungnya.':''}`)
   const h=svg(312,158,C.latar+(y>0?`<path d="M${C.X(0)} ${C.Y(0)}L${seq(121,i=>{const t=y*((i+.02)/120.02)**2;return C.X(t).toFixed(1)+' '+C.Y(Math.min(1.2,f(t))).toFixed(1)}).join('L')}L${C.X(y)} ${C.Y(0)}Z" ${EMAS}/>`:'')+C.sumbu+kurva(f,C.X,C.Y,potongTurun(f,1.2,1e-9,1),6,'stroke="var(--accent)" stroke-width="3"',200),`Kepadatan Y. Luas dari 0 sampai ${number(y,1)} adalah ${number(F,4)}.`)
   return [hint('Sumbu tegak kedua gambar: kepadatan. Kurva bawah naik tanpa batas di dekat 0, jadi sebagian daerah emasnya tidak tergambar. Kalau seluruhnya dihitung, luasnya sama dengan gambar atas.')+`<div class="berdampingan">${g}${h}</div>`+metrics([`P(Y ≤ ${number(y,1)})`,number(F,4)],['Kepadatan Y',y>0?number(f(y),4):'–']),
-    y>0?`Asalnya −${number(a,3)} dan ${number(a,3)}. Di kedua titik itu kepadatan Z sama, ${number(gauss(a),4)}. Jumlahkan, lalu bagi 2√y = ${number(2*a,3)}.`:'Kepadatan di dekat 0 membesar tanpa batas, jadi nilainya di y = 0 tidak ditulis. Luasnya tetap berhingga.']
+    y>0?`Peluang memakai seluruh selang dari −${number(a,3)} sampai ${number(a,3)}. Kepadatan hanya memakai kedua ujungnya, yang ditandai titik. Di sana kepadatan Z sama, ${number(gauss(a),4)}. Jumlahkan, lalu bagi 2√y = ${number(2*a,3)}.`:'Selangnya tinggal satu titik, jadi peluangnya 0. Kepadatan di dekat 0 membesar tanpa batas, jadi nilainya di y = 0 tidak ditulis. Luasnya tetap berhingga.']
 }])
 
 const LENGKUNG=[
@@ -183,13 +183,13 @@ define('roda','2.2',0,'roda','Roda undian','Atur sektor.',[
 define('ekor','2.2',0,'ekor','Jumlah sampai M','Atur M.',[
   [{k:0},'Baru sampai 1','Kedua jumlah masih kecil: 0,2642 untuk eksponensial dan 0,2206 untuk Cauchy.','Perbesar M menjadi 10'],
   [{k:1},'Sampai 10','Jumlah eksponensial hampir 1, yaitu nilai harapannya. Jumlah Cauchy sudah 1,469.','Perbesar M menjadi 1.000'],
-  [{k:3},'Sampai 1.000','Jumlah eksponensial masih bertambah, tetapi sisanya kurang dari 10⁻⁴⁰⁰, jadi tidak terlihat. Cauchy naik sekitar 1,47 setiap kali M dikali sepuluh.','Perbesar M menjadi satu juta'],
-  [{k:6},'Sampai satu juta','Jumlah Cauchy 8,796 dan tetap naik dengan laju yang sama. Tekan “Atur sendiri” untuk memperbesar M lagi.']
+  [{k:3},'Sampai 1.000','k naik dua, jadi M dikali 100. Jumlah eksponensial masih bertambah, tetapi sisanya kurang dari 10⁻⁴⁰⁰, jadi tidak terlihat. Jumlah Cauchy naik dari 1,469 ke 4,3976.','Perbesar M menjadi satu juta'],
+  [{k:6},'Sampai satu juta','k naik tiga, jadi M dikali 1.000. Jumlah Cauchy menjadi sekitar 8,7952. Kenaikannya 3 × 1,466, atau sekitar 1,466 setiap kali M dikali sepuluh. Tekan “Atur sendiri” untuk memperbesar M lagi.']
 ],()=>[range('k','Pangkat k, dengan M = 10 pangkat k',0,8,0),({k})=>{
   const M=10**k,E=v=>1-Math.exp(-v)*(1+v),C=v=>Math.log1p(v*v)/Math.PI,{X,Y,latar,sumbu}=bidang(0,8,12.5,{tx:[0,2,4,6,8],ty:[0,1,4,8,12],lab:'M',h:204,fx:v=>'10'+atas(v)})
   const isi=latar+sumbu+kurva(t=>E(10**t),X,Y,0,8,'stroke="var(--accent)" stroke-width="3"')+kurva(t=>C(10**t),X,Y,0,8,'stroke="var(--contrast)" stroke-width="3" stroke-dasharray="7 4"')+garis(X(k),Y(0),X(k),Y(Math.max(E(M),C(M))),'stroke="var(--muted)"')+titik(X(k),Y(E(M)),true,'var(--accent)',5.5)+titik(X(k),Y(C(M)),true,'var(--contrast)',5.5)
-  return [hint('Sumbu tegak: jumlah |x| × kepadatan sampai M. M dikali sepuluh setiap satu langkah ke kanan.')+svg(312,204,isi,`Jumlah sampai M = ${number(M)}. Eksponensial ${number(E(M),4)}, Cauchy ${number(C(M),4)}.`)+kunci([['Eksponensial, garis utuh','var(--accent)'],['Cauchy, garis putus-putus','var(--contrast)']])+metrics(['Eksponensial',k>1?'≈ 1':number(E(M),4)],['Cauchy',number(C(M),4)]),
-    k>1?`Untuk M = ${number(M)}, sisa eksponensial sampai 1 kurang dari ${k===2?'10⁻⁴¹':'10⁻⁴⁰⁰'}. Cauchy masih naik sekitar 1,466 setiap langkah.`:`M = ${number(M)}. Eksponensial dengan rata-rata 1 mendekati 1. Cauchy sama dengan log(1 + M²) dibagi π.`]
+  return [hint('Sumbu tegak: jumlah |x| × kepadatan sampai M. Satu kenaikan k mengalikan M dengan 10. Pangkat yang ditulis di sumbu datar hanya k = 0, 2, 4, 6, 8. Dari satu tanda ke tanda berikutnya, M menjadi 100 kali lipat.')+svg(312,204,isi,`Jumlah sampai M = ${number(M)}. Eksponensial ${number(E(M),4)}, Cauchy ${number(C(M),4)}.`)+kunci([['Eksponensial, garis utuh','var(--accent)'],['Cauchy, garis putus-putus','var(--contrast)']])+metrics(['Eksponensial',k>1?'≈ 1':number(E(M),4)],['Cauchy',number(C(M),4)]),
+    k>1?`Untuk M = ${number(M)}, sisa eksponensial sampai 1 kurang dari ${k===2?'10⁻⁴¹':'10⁻⁴⁰⁰'}. Untuk M sebesar ini, menaikkan k satu kali membuat 1 + M² hampir 100 kali lipat. Jadi Cauchy naik sekitar log(100)/π ≈ 1,466.`:`M = ${number(M)}. Eksponensial dengan rata-rata 1 mendekati 1. Cauchy sama dengan log(1 + M²) dibagi π.`]
 }])
 
 define('berjalan','2.2',0,'berjalan','Rata-rata berjalan','Pilih distribusi dan jumlah data.',[
@@ -372,13 +372,13 @@ define('payung','2.4',0,'payung','Payung untuk turunan','Atur δ₀ dan λ.',[
 }])
 
 define('seragam','2.4',0,'seragam','Kurva di semua θ','Atur n dan c.',[
-  [{n:5,c:20},'Baru enam suku','Di θ = 0,2 nilainya sekitar 1,97, masih jauh dari 0.','Naikkan n menjadi 20'],
+  [{n:5,c:20},'Baru enam suku','Indeks 0 sampai 5 memberi enam turunan. Di θ = 0,2 jumlahnya 6 × 0,8⁵ = 1,96608. Nilai ini boleh melebihi 1, dan masih jauh dari 0.','Naikkan n menjadi 20'],
   [{n:20,c:20},'Dua puluh satu suku','Nilai terbesar dari c ke kanan tinggal sekitar 0,24.','Naikkan n menjadi 60'],
   [{n:60,c:20},'Hampir 0 untuk semua θ ≥ c','Nilai terbesarnya kurang dari 0,0001. Di kiri c, kurvanya justru makin curam.','Geser c ke 0,02'],
   [{n:60,c:2},'Terlalu dekat dengan 0','Di θ = 0,02 nilainya sekitar 18,2. Makin dekat c ke 0, makin besar n yang dibutuhkan. Tekan “Atur sendiri” untuk mencobanya.']
 ],()=>[range('n','Suku terakhir n',1,200,5)+range('c','Batas kiri c, dalam perseratus',1,60,20),({n,c})=>{
   const k=c/100,f=t=>(n+1)*(1-t)**n,v=f(k),m=rapih(n+1),{X,Y,latar,sumbu}=bidang(0,1,m,{tx:[0,.25,.5,.75,1],ty:[0,m/2,m],lab:'θ',h:204,kiri:46})
-  return [hint('Sumbu tegak: Sₙ(θ). Skalanya berubah mengikuti n. Daerah terang adalah θ dari c ke kanan.')+svg(312,204,kotak(X(k),12,X(1)-X(k),Y(0)-12,'fill="var(--sand)"')+latar+sumbu+kurva(f,X,Y,0,1,'stroke="var(--accent)" stroke-width="3"',400)+garis(X(k),12,X(k),Y(0),'stroke="var(--contrast)" stroke-width="2" stroke-dasharray="5 4"')+titik(X(k),Y(v),true,'var(--contrast)',5.5),`Kurva S dengan n = ${n}. Di θ = ${number(k,2)} nilainya ${v<1e-4?'kurang dari 0,0001':number(v,4)}.`)+metrics(['Terbesar untuk θ ≥ c',v<1e-4?'< 0,0001':number(v,v<10?4:2)],['Di dekat θ = 0',number(n+1)]),
+  return [hint('Sumbu tegak: Sₙ(θ), jumlah turunan peluang berindeks 0 sampai n. Skalanya berubah mengikuti n. Daerah terang adalah θ dari c ke kanan.')+svg(312,204,kotak(X(k),12,X(1)-X(k),Y(0)-12,'fill="var(--sand)"')+latar+sumbu+kurva(f,X,Y,0,1,'stroke="var(--accent)" stroke-width="3"',400)+garis(X(k),12,X(k),Y(0),'stroke="var(--contrast)" stroke-width="2" stroke-dasharray="5 4"')+titik(X(k),Y(v),true,'var(--contrast)',5.5),`Kurva S dengan n = ${n}. Di θ = ${number(k,2)} nilainya ${v<1e-4?'kurang dari 0,0001':number(v,4)}.`)+metrics(['Terbesar untuk θ ≥ c',v<1e-4?'< 0,0001':number(v,v<10?4:2)],['Di dekat θ = 0',number(n+1)]),
     `(${n} + 1) × (1 − ${number(k,2)}) pangkat ${n} ${v<1e-4?'< 0,0001':'≈ '+number(v,v<10?4:2)}. Di dekat θ = 0, nilainya mendekati ${number(n+1)}, dan angka itu terus membesar.`]
 }])
 // §2.6 Miscellanea
@@ -410,7 +410,7 @@ define('deret','2.6',0,'deret','Besar setiap suku','Atur t dan r.',[
 
 define('lingkaran','2.6',0,'lingkaran','Titik pada lingkaran','Atur putaran.',[
   [{a:0},'Belum diputar','Semua titik ada di 1, jadi rata-ratanya juga 1.','Putar 90° per kepala'],
-  [{a:90},'Seperempat putaran','Nilai 0, 1, dan 2 ada di sudut 0°, 90°, dan 180°. Titik seimbangnya di 0,5i.','Putar 180° per kepala'],
+  [{a:90},'Seperempat putaran','Nilai 0 ada di kanan, 1 di atas, dan 2 di kiri. Kanan dan kiri sama-sama berbobot ¼, jadi tarikannya saling meniadakan. Atas berbobot ½, jadi titik seimbangnya setengah jalan ke atas, di 0,5i.','Putar 180° per kepala'],
   [{a:180},'Setengah putaran','Nilai 0 dan 2 ada di 1, sedangkan nilai 1 ada di −1. Beratnya sama, jadi titik seimbangnya 0.','Putar 360° per kepala'],
   [{a:360},'Satu putaran penuh','Semua titik kembali ke 1. Nilai bulat tidak bisa dibedakan dari t = 0. Tekan “Atur sendiri” untuk mencoba sudut lain.']
 ],()=>[range('a','Putaran per kepala',0,360,0,'°',15),({a})=>{
@@ -420,7 +420,7 @@ define('lingkaran','2.6',0,'lingkaran','Titik pada lingkaran','Atur putaran.',[
   const isi=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--accent)" stroke-width="2"/>`+garis(U(-1.1),cy,U(1.1),cy,'stroke="var(--muted)"')+garis(cx,V(-1.1),cx,V(1.1),'stroke="var(--muted)"')+Object.entries(grup).map(([k,g])=>{const w=k*Math.PI/180,C=Math.cos(w),Q=Math.sin(w),x=U(C),y=V(Q),r=15*Math.sqrt(g.p),m=R+r+12;return garis(x,y,U(c),V(s),'stroke="var(--contrast)" stroke-dasharray="3 3"')+`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" ${UNGU}/>`+teks(cx+m*C,cy-m*Q+5,g.x.join(', '),`text-anchor="${C>.5?'start':C<-.5?'end':'middle'}" font-size="14" font-weight="650"`)}).join('')+`<path d="M${U(c).toFixed(1)} ${(V(s)-7).toFixed(1)}l7 7l-7 7l-7 -7z" fill="var(--contrast)" stroke="#fff" stroke-width="1.5"/>`
   const im=nol(s),re=nol(c),b=Math.hypot(re,im)
   return [hint('Lingkaran besar berjari-jari 1. Angka di luar lingkaran adalah jumlah kepala, dan luas titiknya sebanding dengan peluang. Belah ketupat: titik seimbang.')+svg(312,232,isi,`Titik seimbang di ${number(re,3)} mendatar dan ${number(im,3)} tegak.`)+metrics(['φ(t)',number(re,3)+(im<0?' − ':' + ')+number(Math.abs(im),3)+'i'],['Jarak dari pusat',number(b,3)]),
-    `t = ${number(t,3)} radian. Bagian mendatar ¼ + ½ cos t + ¼ cos 2t, bagian tegak ½ sin t + ¼ sin 2t. Jaraknya tidak pernah lebih dari 1.`]
+    `t = ${number(t,3)} radian. Bagian mendatar ¼ + ½ cos t + ¼ cos 2t. Bagian tegak, yang mengalikan i, ½ sin t + ¼ sin 2t. Jaraknya tidak pernah lebih dari 1.`]
 }])
 
 // CDF untuk kepadatan (1 − cos x)/(πx²), dihitung sekali dengan aturan Simpson.

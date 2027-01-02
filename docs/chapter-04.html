@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="proof.css?v=1">
 <link rel="stylesheet" href="chapter-04.css?v=1">
 <script defer src="learn.js?v=1"></script>
-<script defer src="chapter-04.js?v=1"></script>
+<script defer src="chapter-04.js?v=2"></script>
 <script defer src="proof.js?v=1"></script>
 </head>
 <body data-book="casella-berger-statistical-inference" data-chapter="4" data-section="">
@@ -49,10 +49,10 @@
 <details class="derive"><summary>Dari mana rumusnya?</summary>
 <div class="proofs"><div class="proofView"><div class="proofTrack">
 <section class="proof" data-proof="story" id="rumus-saring-story"><h4>Story Proof</h4>
-<p>Sisihkan dulu hari yang tidak hujan. Tinggal 4 hari hujan. Dari 4 hari itu, 1 hari tanpa payung. Jadi peluangnya <span class="lekat"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow></math>.</span></p><p>Yang berubah adalah pembaginya. Tadinya 8 hari, sekarang hanya 4 hari yang hujan.</p></section>
+<p>Pakai catatan awal, sebelum pasangannya diganti. Sisihkan dulu hari yang tidak hujan. Tinggal 4 hari hujan. Dari 4 hari itu, 1 hari tanpa payung. Jadi peluangnya <span class="lekat"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow></math>.</span></p><p>Yang berubah adalah pembaginya. Tadinya 8 hari, sekarang hanya 4 hari yang hujan. Kalau kamu sudah menekan “Coba pasangan lain”, ada 3 hari hujan tanpa payung. Untuk catatan itu peluangnya <span class="lekat"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mn>3</mn><mn>4</mn></mfrac></mrow></math>.</span> Keduanya benar, karena catatannya berbeda.</p></section>
 <section class="proof" data-proof="rigorous" id="rumus-saring-rigorous"><h4>Rigorous Proof</h4>
 <p><b>Syarat dan klaim.</b> Kelompok yang disaring tidak boleh kosong: <span class="lekat"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">P</mi><mo stretchy="false">(</mo><mtext>hujan</mtext><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></mrow></math>.</span></p>
-<ol><li>Ini definisi peluang bersyarat dari <a href="bersyarat.html">§1.3</a>.</li><li><span class="lekat"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mn>1</mn><mo>/</mo><mn>8</mn></mrow><mrow><mn>4</mn><mo>/</mo><mn>8</mn></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow></math>.</span> Angka 8 tercoret, jadi sama dengan 1 dari 4 hari hujan.</li></ol><p><b>Artinya.</b> Garis tegak dibaca “kalau diketahui”. Di §4.2 cara ini dipakai untuk pasangan angka.</p></section>
+<ol><li>Ini definisi peluang bersyarat dari <a href="bersyarat.html">§1.3</a>.</li><li>Di catatan awal, hari hujan tanpa payung ada 1 dari 8, dan hari hujan ada 4 dari 8. Jadi <span class="lekat"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mn>1</mn><mo>/</mo><mn>8</mn></mrow><mrow><mn>4</mn><mo>/</mo><mn>8</mn></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow></math>.</span> Angka 8 tercoret, jadi sama dengan 1 dari 4 hari hujan.</li></ol><p><b>Artinya.</b> Garis tegak dibaca “kalau diketahui”. Di §4.2 cara ini dipakai untuk pasangan angka.</p></section>
 </div></div></div></details></div><div class="equation" id="rumus-anggap-bebas" tabindex="-1"><h3>Mengalikan, kalau memang bebas</h3><p class="jika">Satu dari 8 hari di catatan dipilih acak. Rumus ini hanya benar kalau kejadian “hujan” dan “tanpa payung” saling bebas untuk pilihan itu.</p>
 <div class="displayMath" tabindex="0" role="group" aria-label="Mengalikan, kalau memang bebas"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><mi mathvariant="normal">P</mi><mo stretchy="false">(</mo><mtext>hujan, tanpa payung</mtext><mo stretchy="false">)</mo></mrow></math><wbr><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><mo form="infix">=</mo><mi mathvariant="normal">P</mi><mo stretchy="false">(</mo><mtext>hujan</mtext><mo stretchy="false">)</mo><mo>×</mo><mi mathvariant="normal">P</mi><mo stretchy="false">(</mo><mtext>tanpa payung</mtext><mo stretchy="false">)</mo></mrow></math></div>
 <details class="derive"><summary>Dari mana rumusnya?</summary>
